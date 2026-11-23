@@ -1,0 +1,23 @@
+Bir yazılımın aynı anda birden fazla yapay zekâ modelini kullanabildiğini düşünün. Sistem, bir görevi GPT'ye, diğerini Claude'a, üçüncüsünü başka bir modele yönlendirebilir. Bu yapıyı kolaylaştıran [model yönlendiricileri](/yayinlar/sap-model-routing-ai-maliyet-optimizasyonu) ve AI gateway servisleri, AI uygulamalarının önemli altyapı katmanlarından biri haline geldi.
+
+OpenAI'ın **21 Ekim 2026'da duyurduğu** ve **20 Kasım 2026'da yürürlüğe giren** güncellenmiş kullanım politikası, OpenAI modellerine doğrudan erişim sunan model router ve AI gateway hizmetlerinin inceleme ve onay sürecinden geçmesini gerektiriyor.
+
+## Neden böyle bir düzenleme yapılıyor?
+
+OpenAI'ın açıklamasına göre amaç, modellerin farklı dağıtım kanallarında da tutarlı güvenlik kurallarıyla sunulmasını sağlamak. Şirket, sağlayıcıların kötüye kullanımı araştırabilmesini ve gerekli durumlarda önlem alabilmesini istiyor.
+
+Ayrıca geliştiricilerin son kullanıcıları kişisel kimliklerini açıklamadan ayırt etmelerine yardımcı olması hedeflenen **SafetyIDs** yaklaşımı üzerinde çalışılıyor.
+
+## AI girişimlerine etkisi ne?
+
+Bir girişim farklı model sağlayıcılarını tek çatı altında birleştiriyorsa yalnızca API fiyatlarını karşılaştırmak yeterli değil. Sağlayıcı sözleşmeleri, erişim koşulları, [güvenlik yükümlülükleri](/yayinlar/nvidia-openshell-ai-agent-guvenligi) ve hizmetin kesintisiz devam etmesi de ürün mimarisinin parçası.
+
+Bu düzenleme bütün çoklu model uygulamalarının yasaklandığı anlamına gelmiyor. Ancak OpenAI modellerine doğrudan erişim sağlayan aracılar için yeni uyum gereklilikleri getiriyor.
+
+## Daha büyük eğilim
+
+Yapay zekâ pazarında modellerin kendisi kadar onlara erişimi yöneten platformlar da güç kazanıyor. Girişimler açısından uzun vadeli avantaj, tek sağlayıcıya bağımlılığı azaltırken her sağlayıcının kurallarına uyabilmekte olabilir.
+
+**Dijital Hezarfen yorumu:** AI uygulaması geliştirirken yalnızca “Hangi model daha iyi?” diye sormak yetmez. “Bu modele yarın hangi koşullarla erişebileceğim?” sorusu da kritik.
+
+**Kaynak / doğrulama başlangıç noktası:** [https://openai.com/index/broad-access-through-consistent-standards/](https://openai.com/index/broad-access-through-consistent-standards/)

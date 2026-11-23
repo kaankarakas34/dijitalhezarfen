@@ -1,0 +1,25 @@
+Yapay zekâ denildiğinde akla çoğunlukla metin, görsel veya kod üretimi geliyor. Oysa bilim insanları için en önemli kullanım alanlarından biri, fiziksel dünyayı daha iyi modellemek olabilir.
+
+Meta, 20 Kasım 2026'da yayımladığı değerlendirmede, bir önceki ay düzenlenen **Open Source AI for Science Summit** etkinliğinde paylaşılan araştırmaları özetledi. Bunlar arasında atomik simülasyon, kimya eğitimi, [matematiksel doğrulama](/yayinlar/harmonic-aristotle-formal-verification) ve beyin araştırmaları bulunuyor.
+
+## UMA Nitro ne yapıyor?
+
+Meta'nın Universal Model for Atoms ailesindeki **UMA Nitro**, atomik simülasyonları hızlandırmayı hedefleyen bir model. Bu tür sistemler, araştırmacıların moleküllerin ve malzemelerin olası davranışlarını laboratuvar deneylerinden önce incelemesine yardımcı olabilir.
+
+Meta, akademik ortaklarla yürütülen çalışmalarda [ilaç moleküllerinin](/yayinlar/openai-medchembench-ilac-kesfi) kristal biçimlerinin ve enzimlerin atom düzeyindeki davranışlarının incelendiğini aktarıyor. Bunlar araştırma sonuçları; yeni bir ilacın klinik olarak başarıya ulaştığı anlamına gelmiyor.
+
+## Sınıfa giren yapay zekâ
+
+**UMA Playground**, kimyasal bağları ve reaksiyonları görselleştirmeye odaklanıyor. Meta'nın açıklamasına göre araç, Discovery Education üzerinden lise kimya öğretmenlerinin kullanımına da sunuluyor.
+
+## Matematik ve nörobilim
+
+ATLAS adlı açık matematik kütüphanesi, bilgisayar tarafından kontrol edilmiş matematiksel tanım ve sonuçları bir araya getiriyor. Digital Brain Project ise anonimleştirilmiş beyin verisi hedefini 15 bin saatten 25 bin saate yükseltiyor.
+
+## Girişimciler için anlamı
+
+AI for Science, yalnızca dev araştırma laboratuvarlarının alanı olmak zorunda değil. Eğitim arayüzleri, bilimsel veri analizi, araştırma iş akışları ve deney tasarımı için uzmanlaşmış yazılımlar geliştirilebilir.
+
+**Dijital Hezarfen yorumu:** Yapay zekânın uzun vadeli etkisini yalnızca sohbet modellerinin ne kadar iyi cevap verdiğiyle ölçersek, bilimsel araştırmada yaşanan daha sessiz dönüşümü kaçırabiliriz.
+
+**Kaynak / doğrulama başlangıç noktası:** [https://about.fb.com/news/2026/11/advancing-science-together-highlights-from-the-open-source-ai-for-science-summit/](https://about.fb.com/news/2026/11/advancing-science-together-highlights-from-the-open-source-ai-for-science-summit/)

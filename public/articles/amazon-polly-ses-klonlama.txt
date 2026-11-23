@@ -1,0 +1,25 @@
+Bir markayı logosundan, renklerinden veya sloganından tanıyabilirsiniz. Peki sesinden de tanıyabilir misiniz?
+
+Amazon Web Services, 19 Kasım 2026'da **Amazon Polly Voice Cloning** özelliğinin kontrollü erişimle kullanıma sunulduğunu açıkladı. Sistem, açık rızası bulunan bir konuşmacının birkaç dakikalık kaydından sentetik bir ses oluşturabiliyor.
+
+## Nerelerde kullanılabilir?
+
+AWS, çağrı merkezleri, [sesli müşteri temsilcileri](/yayinlar/nvidia-nemotron-sesli-yapay-zeka), mobil uygulamalar, reklamlar, eğitim içerikleri ve bağlantılı cihazları örnek kullanım alanları arasında sayıyor. Amaç, markanın farklı temas noktalarında tutarlı bir ses deneyimi oluşturabilmesi.
+
+İlk aşamada İngilizce, İspanyolca, Almanca, Fransızca, İtalyanca, Portekizce ve Hintçe destekleniyor. **Türkçe henüz duyurulan diller arasında değil.** Oluşturulan ses, kaydedildiği dilde konuşuyor.
+
+## Erişim ve maliyet
+
+Bu özellik tüm AWS müşterilerine otomatik olarak açılmış değil. Seçili müşteriler erişebiliyor; diğerleri başvuru yapabiliyor. AWS'ye göre ses oluşturma ücretsiz, üretilen konuşma miktarı üzerinden kullanım bazlı ücretlendirme uygulanıyor.
+
+AWS ayrıca seslerin şifrelendiğini, erişim kontrolüyle korunduğunu ve ses oluşturulduktan sonra kaynak kayıtların tutulmadığını belirtiyor.
+
+## Pazarlama açısından neden önemli?
+
+Sesli AI yaygınlaştıkça [marka kimliği](/yayinlar/lush-sosyal-medya-reklamsiz-marka-stratejisi) görsel tasarımdan ibaret olmayacak. Bir müşteri hizmetleri görüşmesinde, mobil uygulamada veya eğitim videosunda aynı ses kimliğinin korunması yeni bir marka standardına dönüşebilir.
+
+Ancak ses klonlamada **rıza, taklit riskleri ve açık bilgilendirme** vazgeçilmez. Sentetik sesin gerçek bir kişiyi yanıltıcı biçimde temsil etmemesi gerekiyor.
+
+**Dijital Hezarfen yorumu:** Geleceğin marka kılavuzlarında yalnızca logo ve renk kodları değil, ses kimliğinin nasıl üretileceği ve nerelerde kullanılabileceği de tanımlanabilir.
+
+**Kaynak / doğrulama başlangıç noktası:** [https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-polly-now-supports-voice-cloning/](https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-polly-now-supports-voice-cloning/)

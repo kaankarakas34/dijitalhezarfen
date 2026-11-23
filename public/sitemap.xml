@@ -3,207 +3,277 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.dijitalhezarfen.com/</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-11-23</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://www.dijitalhezarfen.com/yayinlar</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-11-23</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.dijitalhezarfen.com/dijital-hezarfen</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-11-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.dijitalhezarfen.com/hakkimizda</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-11-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.dijitalhezarfen.com/akademi</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-11-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.dijitalhezarfen.com/akademi/girisimcilik-tuneli</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-11-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.dijitalhezarfen.com/akademi/egitimler</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-11-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.dijitalhezarfen.com/akademi/pazarlama-satis</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-11-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.dijitalhezarfen.com/akademi/teknoloji-yapay-zeka</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-11-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.dijitalhezarfen.com/akademi/finans-hukuk-yonetim</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-11-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.dijitalhezarfen.com/akademi/kurumsal</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-11-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.dijitalhezarfen.com/uygulama</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-11-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.dijitalhezarfen.com/uygulama/yazilim-mvp</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-11-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.dijitalhezarfen.com/uygulama/yapay-zeka-otomasyon</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-11-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.dijitalhezarfen.com/uygulama/dijital-pazarlama-growth</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-11-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://www.dijitalhezarfen.com/uygulama/satis-crm</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-11-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://www.dijitalhezarfen.com/uygulama/finans-hukuk</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-11-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://www.dijitalhezarfen.com/uygulama/yonetim-organizasyon</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-11-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.dijitalhezarfen.com/uygulama/medya-tasarim</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-11-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.dijitalhezarfen.com/buyume-yatirim</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-11-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.dijitalhezarfen.com/buyume-yatirim/yatirima-hazirlik</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-11-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.dijitalhezarfen.com/buyume-yatirim/uluslararasilasma</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-11-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.dijitalhezarfen.com/girisimler</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-11-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.dijitalhezarfen.com/girisimler/fikir-asamasi</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-11-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://www.dijitalhezarfen.com/girisimler/pre-seed</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-11-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://www.dijitalhezarfen.com/girisimler/seed</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-11-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://www.dijitalhezarfen.com/girisimler/series-a-ve-sonrasi</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-11-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.dijitalhezarfen.com/girisimler/scale-up</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-11-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.dijitalhezarfen.com/kurumsal</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-11-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.dijitalhezarfen.com/medya</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-11-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.dijitalhezarfen.com/iletisim</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-11-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.dijitalhezarfen.com/sik-sorulan-sorular</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-11-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.dijitalhezarfen.com/basvur</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-11-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.dijitalhezarfen.com/acik-kaynak-kutuphanesi</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-11-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.dijitalhezarfen.com/yayinlar/amazon-polly-ses-klonlama</loc>
+    <lastmod>2026-11-23T13:15:00+03:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.dijitalhezarfen.com/images/amazon-polly-ses-klonlama-kapak.webp</image:loc>
+      <image:title>Amazon Polly Ses Klonlamayı Açtı: Markaların Kendi Yapay Zekâ Sesi Olacak</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.dijitalhezarfen.com/yayinlar/gemini-watch-duty-yangin-uyarisi</loc>
+    <lastmod>2026-11-23T13:16:00+03:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.dijitalhezarfen.com/images/gemini-watch-duty-yangin-uyarisi-kapak.webp</image:loc>
+      <image:title>Gemini Orman Yangınlarını Daha Hızlı Tespit Etmeye Yardımcı Oluyor: Watch Duty Örneği</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.dijitalhezarfen.com/yayinlar/google-gemini-ai-alisveris</loc>
+    <lastmod>2026-11-23T13:17:00+03:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.dijitalhezarfen.com/images/google-gemini-ai-alisveris-kapak.webp</image:loc>
+      <image:title>Google Gemini ile Alışverişte Yeni Dönem: Aramadan Satın Almaya</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.dijitalhezarfen.com/yayinlar/meta-ai-bilim-uma-nitro</loc>
+    <lastmod>2026-11-23T13:18:00+03:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.dijitalhezarfen.com/images/meta-ai-bilim-uma-nitro-kapak.webp</image:loc>
+      <image:title>Meta’nın Bilim İçin Açık Yapay Zekâ Hamlesi: UMA Nitro, Kimya ve Dijital Beyin</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.dijitalhezarfen.com/yayinlar/openai-medchembench-ilac-kesfi</loc>
+    <lastmod>2026-11-23T13:19:00+03:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.dijitalhezarfen.com/images/openai-medchembench-ilac-kesfi-kapak.webp</image:loc>
+      <image:title>OpenAI MedChemBench’i Tanıttı: Yapay Zekâ İlaç Keşfinde Ne Kadar İyi?</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.dijitalhezarfen.com/yayinlar/openai-model-router-politikasi</loc>
+    <lastmod>2026-11-23T13:20:00+03:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.dijitalhezarfen.com/images/openai-model-router-politikasi-kapak.webp</image:loc>
+      <image:title>OpenAI Model Router ve AI Gateway Kurallarını Değiştirdi: Geliştiricileri Ne Bekliyor?</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.dijitalhezarfen.com/yayinlar/signal-ai-ajanlari-gizlilik</loc>
+    <lastmod>2026-11-23T13:21:00+03:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.dijitalhezarfen.com/images/signal-ai-ajanlari-gizlilik-kapak.webp</image:loc>
+      <image:title>Signal’dan AI Ajanlarına Karşı Gizlilik Hamlesi: Telefonunuzdaki Yapay Zekâ Neleri Görebiliyor?</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.dijitalhezarfen.com/yayinlar/kapso-whatsapp-chatbot-codex-claude-code-kurulum</loc>

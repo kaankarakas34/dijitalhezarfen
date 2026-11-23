@@ -40,7 +40,7 @@
 
 ## Optional
 
-- [Tüm Yayınlar Arşivi](https://www.dijitalhezarfen.com/yayinlar): Sitedeki 40+ analiz, rehber ve haber dosyasının tam dizini.
+- [Tüm Yayınlar Arşivi](https://www.dijitalhezarfen.com/yayinlar): Sitedeki 47+ analiz, rehber ve haber dosyasının tam dizini.
 - [Açık Kaynak Araç Kütüphanesi](https://www.dijitalhezarfen.com/acik-kaynak-kutuphanesi): Girişimciler için seçili açık kaynak yazılım ve yapay zekâ araçları.
 - [İletişim](https://www.dijitalhezarfen.com/iletisim): Doğrudan başvuru, iş birliği ve iletişim kanalları.
 - [Tam İçerik Dizini (llms-full.txt)](https://www.dijitalhezarfen.com/llms-full.txt): Tüm sayfaların ve makalelerin genişletilmiş özet indeks dosyası.

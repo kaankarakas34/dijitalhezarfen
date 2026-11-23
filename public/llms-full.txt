@@ -1,7 +1,7 @@
 # Dijital Hezarfen — Genişletilmiş İçerik ve Bilgi İndeksi (llms-full.txt)
 
 > Kaynak: https://www.dijitalhezarfen.com/
-> Güncelleme Tarihi: 2026-11-11
+> Güncelleme Tarihi: 2026-11-23
 > Yazarlar: Kaan Karakaş (Kurucu & Teknoloji Girişimcisi), Haydar Karakaş (Finansal & Mali Denetçi), Dijital Hezarfen Editör Ekibi
 
 ## 1. Kurumsal Kimlik ve Çekirdek Sayfalar
@@ -142,7 +142,63 @@
 - URL: https://www.dijitalhezarfen.com/acik-kaynak-kutuphanesi
 - Özet: Girişimciler ve ekipler için yapay zekâ, otomasyon, yazılım geliştirme, pazarlama ve analiz alanında derlenmiş açık kaynak araç kütüphanesi.
 
-## 2. Yayınlar Kataloğu (40 Tam Makale)
+## 2. Yayınlar Kataloğu (47 Tam Makale)
+
+### Amazon Polly Ses Klonlamayı Açtı: Markaların Kendi Yapay Zekâ Sesi Olacak
+- URL: https://www.dijitalhezarfen.com/yayinlar/amazon-polly-ses-klonlama
+- Yazar: Dijital Hezarfen
+- Yayın Tarihi: 2026-11-23T13:15:00+03:00
+- Okuma Süresi: 3 dk okuma
+- Özet: AWS, Amazon Polly için izinli ses klonlama özelliğini kontrollü erişime açtı. Markalar çağrı merkezleri ve sesli asistanlarda kendi ses kimliklerini oluşturabilecek.
+- Anahtar Kelimeler: Amazon Polly, ses klonlama, AWS, yapay zeka sesi, marka ses kimligi, sesli AI
+
+### Gemini Orman Yangınlarını Daha Hızlı Tespit Etmeye Yardımcı Oluyor: Watch Duty Örneği
+- URL: https://www.dijitalhezarfen.com/yayinlar/gemini-watch-duty-yangin-uyarisi
+- Yazar: Dijital Hezarfen
+- Yayın Tarihi: 2026-11-23T13:16:00+03:00
+- Okuma Süresi: 3 dk okuma
+- Özet: Google ve Watch Duty, itfaiye telsizlerini AI ile analiz ederek yeni yangın bildirimlerini 30 saniyenin altında işaretleyebilen bir araç geliştirdi.
+- Anahtar Kelimeler: Google Gemini, Watch Duty, orman yangini tespiti, telsiz analizi, gercek zamanli yapay zeka
+
+### Google Gemini ile Alışverişte Yeni Dönem: Aramadan Satın Almaya
+- URL: https://www.dijitalhezarfen.com/yayinlar/google-gemini-ai-alisveris
+- Yazar: Dijital Hezarfen
+- Yayın Tarihi: 2026-11-23T13:17:00+03:00
+- Okuma Süresi: 3 dk okuma
+- Özet: Google, Gemini ve Arama üzerinden market alışverişini kolaylaştıran Connected Apps entegrasyonlarını duyurdu. AI destekli ticaret markaları nasıl etkileyecek?
+- Anahtar Kelimeler: Google Gemini alisveris, Connected Apps, Universal Commerce Protocol, AI ticaret, dijital pazarlama, e-ticaret GEO
+
+### Meta’nın Bilim İçin Açık Yapay Zekâ Hamlesi: UMA Nitro, Kimya ve Dijital Beyin
+- URL: https://www.dijitalhezarfen.com/yayinlar/meta-ai-bilim-uma-nitro
+- Yazar: Dijital Hezarfen
+- Yayın Tarihi: 2026-11-23T13:18:00+03:00
+- Okuma Süresi: 3 dk okuma
+- Özet: Meta FAIR, UMA Nitro ve bilimsel araştırma araçlarıyla kimya, malzeme bilimi, matematik ve nörobilim alanlarındaki açık AI çalışmalarını anlattı.
+- Anahtar Kelimeler: Meta FAIR, UMA Nitro, AI for Science, atomik simulasyon, Digital Brain Project, acik kaynak yapay zeka
+
+### OpenAI MedChemBench’i Tanıttı: Yapay Zekâ İlaç Keşfinde Ne Kadar İyi?
+- URL: https://www.dijitalhezarfen.com/yayinlar/openai-medchembench-ilac-kesfi
+- Yazar: Dijital Hezarfen
+- Yayın Tarihi: 2026-11-23T13:19:00+03:00
+- Okuma Süresi: 3 dk okuma
+- Özet: OpenAI’ın MedChemBench testi, AI modellerinin molekül yapılarını, deney sonuçlarını ve ilaç adayı seçimlerini değerlendirme becerisini ölçüyor.
+- Anahtar Kelimeler: OpenAI MedChemBench, ilac kesfi, tibbi kimya, GPT-6.2 Astra, biyoteknoloji yapay zeka
+
+### OpenAI Model Router ve AI Gateway Kurallarını Değiştirdi: Geliştiricileri Ne Bekliyor?
+- URL: https://www.dijitalhezarfen.com/yayinlar/openai-model-router-politikasi
+- Yazar: Dijital Hezarfen
+- Yayın Tarihi: 2026-11-23T13:20:00+03:00
+- Okuma Süresi: 3 dk okuma
+- Özet: OpenAI’ın 20 Kasım 2026’da yürürlüğe giren kullanım politikası, model yönlendiricileri ve AI gateway hizmetleri için yeni onay şartları getiriyor.
+- Anahtar Kelimeler: OpenAI model router, AI gateway, SafetyIDs, API kullanim politikasi, coklu model mimarisi
+
+### Signal’dan AI Ajanlarına Karşı Gizlilik Hamlesi: Telefonunuzdaki Yapay Zekâ Neleri Görebiliyor?
+- URL: https://www.dijitalhezarfen.com/yayinlar/signal-ai-ajanlari-gizlilik
+- Yazar: Dijital Hezarfen
+- Yayın Tarihi: 2026-11-23T13:21:00+03:00
+- Okuma Süresi: 3 dk okuma
+- Özet: Signal, işletim sistemlerine yerleşen AI ajanlarının özel mesajları ekran üzerinden okuyabilme riskine karşı yeni korumalar açıkladı.
+- Anahtar Kelimeler: Signal gizlilik, AI ajanlari, ekran guvenligi, uctan uca sifreleme, siber guvenlik
 
 ### WhatsApp'ta Kendi Yapay Zekâ Botunu Kur: Kapso, Codex ve Claude Code Rehberi
 - URL: https://www.dijitalhezarfen.com/yayinlar/kapso-whatsapp-chatbot-codex-claude-code-kurulum

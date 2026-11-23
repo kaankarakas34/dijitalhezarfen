@@ -1,0 +1,25 @@
+Bir orman yangını başladığında ilk bilgi çoğu zaman yüksek kaliteli bir dijital sensörden değil, parazitli bir telsiz konuşmasından geliyor. O konuşmanın zamanında anlaşılması ise kritik olabilir.
+
+Google, 20 Kasım 2026'da **Watch Duty** adlı kâr amacı gütmeyen yangın bilgilendirme kuruluşuyla geliştirdiği Gemini destekli sistemi anlattı. Araç, itfaiye telsizlerinden gelen gürültülü sesleri temizleyip yazıya dönüştürüyor ve olası yeni olayları insan ekiplerin dikkatine sunuyor.
+
+## Sistem nasıl çalışıyor?
+
+Google'ın açıklamasına göre geliştirme sürecinde 20 bin saatin üzerinde geçmiş telsiz kaydı kullanıldı. Sistem yaklaşık 400 aktif akıştan günde 200 saatten fazla konuşmayı işleyebiliyor ve 10 binin üzerinde akışı destekleyecek şekilde tasarlandı.
+
+Parazitli seslerde kelime hata oranının %38'den %22,34'e gerilediği bildiriliyor. Bazı yeni yangın sevk bildirimleri 30 saniyeden kısa sürede işaretlenebiliyor.
+
+## Yapay zekâ karar mı veriyor?
+
+Hayır. Araç, olayları işaretleyerek Watch Duty ekiplerinin doğrulamasına yardımcı oluyor. Kritik uyarıların yayımlanmasında insan değerlendirmesi önemini koruyor.
+
+Google, Temmuz 2026'daki Railroad Fire sırasında sistemin gece gelen bir telsiz bildirimini hızlıca tespit ettiğini ve ekiplerin uyarı sürecine zaman kazandırdığını aktarıyor.
+
+## Neden önemli?
+
+Bu örnek, üretken AI'nın yalnızca içerik üretmek için değil, [gürültülü ve yapılandırılmamış gerçek zamanlı veriyi](/yayinlar/nvidia-nemotron-sesli-yapay-zeka) anlamlandırmak için de kullanılabileceğini gösteriyor.
+
+Benzer yaklaşımlar acil çağrı merkezleri, endüstriyel tesisler, lojistik ve saha operasyonlarında araştırılabilir. Ancak yanlış alarm ve kaçırılan olay oranlarının bağımsız değerlendirilmesi kritik.
+
+**Dijital Hezarfen yorumu:** Yapay zekânın en değerli uygulamaları her zaman en çok konuşulan uygulamalar olmayabilir. Bazen birkaç saniyelik zaman kazancı, binlerce satırlık içerikten çok daha büyük bir değer yaratır.
+
+**Kaynak / doğrulama başlangıç noktası:** [https://blog.google/company-news/outreach-and-initiatives/google-org/watch-duty-gemini-tool/](https://blog.google/company-news/outreach-and-initiatives/google-org/watch-duty-gemini-tool/)

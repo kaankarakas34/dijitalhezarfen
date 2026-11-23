@@ -1,0 +1,25 @@
+Bir ilaç adayı laboratuvarda güçlü sonuç verebilir; fakat vücutta yeterince emilmiyorsa veya çok hızlı parçalanıyorsa işe yaramayabilir. İlaç keşfinin zorluğu, tek bir özelliği iyileştirmekten çok birbiriyle çatışabilen özellikleri birlikte değerlendirmektir.
+
+OpenAI, 20 Kasım 2026'da **MedChemBench** adlı değerlendirme sistemini duyurdu. Amaç, yapay zekâ modellerinin tıbbi kimya araştırmalarındaki çok aşamalı akıl yürütme görevlerinde ne kadar başarılı olduğunu ölçmek.
+
+## MedChemBench neyi ölçüyor?
+
+Test, yayımlanmış makaleler ve patentlerden derlenen **99 problem** içeriyor. Modellerden molekül çizimlerini yorumlamaları, deney verilerini açıklamaları, bileşikleri sıralamaları ve bazı özellikleri tahmin etmeleri isteniyor.
+
+OpenAI'ın paylaştığı sonuçlarda GPT-6.2 Astra, en yüksek ortak akıl yürütme ayarında toplam puanın %84,5'ini elde etti. Ancak moleküler yapıların doğru kurulmasıyla bileşiklerin sayısal özelliklerinin tahmin edilmesi arasında önemli performans farkları var.
+
+## Neden önemli?
+
+Bilimsel AI sistemlerinin ilerlemesini ölçmek için genel bilgi testleri yeterli değil. [Kimya gibi uzmanlık alanlarında](/yayinlar/meta-ai-bilim-uma-nitro) doğru bir yanıt, molekülün yapısını doğru tanımlamaya ve deney kanıtlarını tutarlı yorumlamaya bağlı.
+
+## Bu bir ilaç keşfi başarısı mı?
+
+Hayır. OpenAI da test sonuçlarının modellerin gerçek laboratuvar kararlarını iyileştirdiğini veya yeni ilaç keşfedebildiğini kanıtlamadığını açıkça belirtiyor. Test geçmiş araştırma örneklerine dayanıyor; [klinik sonuç ölçmüyor](/yayinlar/gsk-onkoloji-klinik-arastirma-stratejisi).
+
+## Girişimcilik fırsatı
+
+Bilim insanlarına araştırma verilerini düzenleyen, deneyleri karşılaştıran ve hipotez geliştirmeyi kolaylaştıran AI destekli araçlar değer yaratabilir. Ancak sağlık ve biyoteknoloji alanlarında insan uzmanlığı, laboratuvar doğrulaması ve düzenleyici süreçler temel gereklilik olmaya devam ediyor.
+
+**Dijital Hezarfen yorumu:** Yapay zekânın bilimdeki değeri, bilim insanının yerine karar vermesi değil; daha iyi soruları daha hızlı test edebilmesini sağlaması olabilir.
+
+**Kaynak / doğrulama başlangıç noktası:** [https://openai.com/index/introducing-medchembench/](https://openai.com/index/introducing-medchembench/)

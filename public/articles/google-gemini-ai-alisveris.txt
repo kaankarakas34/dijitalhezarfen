@@ -1,0 +1,23 @@
+Google'da bir ürün arayıp sonuçlara tıklamak, mağazaları karşılaştırmak ve sepet oluşturmak uzun süredir internet alışverişinin temel alışkanlığı. Peki yapay zekâ, bu adımların daha fazlasını tek bir deneyimde birleştirirse ne olur?
+
+Google, 20 Kasım 2026'da ABD'de Arama ve Gemini uygulaması için yeni **Connected Apps** bağlantılarını duyurdu. [Target](/yayinlar/target-ask-target-ai-alisveris), Albertsons, Safeway ve Shaw's gibi perakendecilerle kullanıcılar market siparişi oluşturma ve ödeme aşamasına ilerleme konusunda destek alabilecek. Bu entegrasyonlar **Universal Commerce Protocol (UCP)** altyapısından yararlanıyor.
+
+## Sadece alışveriş değil, hizmetlere erişim de değişiyor
+
+Google'ın duyurusunda Experian üzerinden kredi bilgilerine ulaşma, H&R Block üzerinden vergi hesaplaması yapma ve ilerleyen haftalarda Angi ile Thumbtack üzerinden hizmet sağlayıcılarla bağlantı kurma da yer alıyor. Özelliklerin tamamı her ülkede kullanıma açık değil; duyuru ABD dağıtımını kapsıyor.
+
+## Markalar için asıl değişim ne?
+
+Bugüne kadar arama motoru optimizasyonunun önemli hedeflerinden biri kullanıcıyı markanın sitesine taşımaktı. AI destekli alışverişte ürünün keşfi, karşılaştırılması ve sipariş hazırlığı [arama arayüzü içinde gerçekleşebilir](/yayinlar/google-ai-mode-reklamlari-arama-ekonomisi). Bu da ürün bilgilerinin yalnızca insanlara değil, yapay zekâ sistemlerine de anlaşılır biçimde sunulmasını önemli kılıyor.
+
+Stok durumu, fiyat, ürün varyasyonları, teslimat seçenekleri ve doğru kategori bilgileri, böyle bir ortamda rekabetin temel parçaları haline gelebilir.
+
+## Girişimciler ne yapmalı?
+
+E-ticaret girişimleri ürün kataloglarının doğruluğunu, yapılandırılmış veri kullanımını ve entegrasyon kabiliyetini gözden geçirmeli. Ajanslar ise AI aracılı ürün keşfinin satış üzerindeki etkisini ölçmek için yeni raporlama yaklaşımları geliştirmeli.
+
+Bu gelişme, klasik e-ticaret sitelerinin ortadan kalktığı anlamına gelmiyor. Ancak satın alma yolculuğunun bazı aşamalarında kontrolün AI arayüzlerine kayabileceğine dair somut bir işaret.
+
+**Dijital Hezarfen yorumu:** Geleceğin pazarlama sorusu yalnızca “Google'da kaçıncı sıradayız?” olmayabilir. “Müşteri adına alışveriş yapan yapay zekâ bizim ürünümüzü neden seçsin?” sorusu da giderek önem kazanacak.
+
+**Kaynak / doğrulama başlangıç noktası:** [https://blog.google/products-and-platforms/products/search/connected-apps-holiday-errands/](https://blog.google/products-and-platforms/products/search/connected-apps-holiday-errands/)

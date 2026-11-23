@@ -8,6 +8,436 @@ export const articleCategories = [
 
 export const articles = [
   {
+    slug: 'amazon-polly-ses-klonlama',
+    category: 'haber',
+    topic: {
+      tr: "Yapay Zekâ ve Teknoloji",
+      en: "AI & Technology"
+    },
+    title: {
+      tr: "Amazon Polly Ses Klonlamayı Açtı: Markaların Kendi Yapay Zekâ Sesi Olacak",
+      en: "Amazon Polly Launches Voice Cloning: Brands Will Have Their Own AI Voice"
+    },
+    seoTitle: "Amazon Polly Ses Klonlama: Markaların Yapay Zekâ Sesi | Dijital Hezarfen",
+    lead: {
+      tr: "AWS, Amazon Polly için izinli ses klonlama özelliğini kontrollü erişime açtı. Markalar çağrı merkezleri ve sesli asistanlarda kendi ses kimliklerini oluşturabilecek.",
+      en: "AWS opens consent-based voice cloning in Amazon Polly to controlled access, allowing brands to build consistent voice identities across call centers and assistants."
+    },
+    desc: {
+      tr: "AWS, Amazon Polly için izinli ses klonlama özelliğini kontrollü erişime açtı. Markalar çağrı merkezleri ve sesli asistanlarda kendi ses kimliklerini oluşturabilecek.",
+      en: "AWS opens consent-based Amazon Polly Voice Cloning under controlled access so brands can deploy consistent synthetic voices across customer touchpoints."
+    },
+    date: {
+      tr: '23 Kasım 2026',
+      en: 'November 23, 2026'
+    },
+    eventDate: {
+      tr: '19 Kasım 2026',
+      en: 'November 19, 2026'
+    },
+    readTime: {
+      tr: '3 dk okuma',
+      en: '3 min read'
+    },
+    author: 'Dijital Hezarfen',
+    hideAuthorBio: true,
+    image: '/images/amazon-polly-ses-klonlama-kapak.webp',
+    imageAlt: "Amazon Polly ses klonlama teknolojisi ve markaların dijital ses kimliğini simgeleyen fütüristik ses dalgası görseli.",
+    source: '/articles/amazon-polly-ses-klonlama.txt',
+    publishedAt: '2026-11-23T13:15:00+03:00',
+    modifiedAt: '2026-11-23T13:15:00+03:00',
+    keywords: [
+      "Amazon Polly",
+      "ses klonlama",
+      "AWS",
+      "yapay zeka sesi",
+      "marka ses kimligi",
+      "sesli AI"
+    ],
+    color: 'from-cyan-600/25 to-amber-500/15',
+    accent: 'text-cyan-400',
+    featured: false,
+    relatedSlugs: [
+      "nvidia-nemotron-sesli-yapay-zeka",
+      "lush-sosyal-medya-reklamsiz-marka-stratejisi",
+      "google-gemini-ai-alisveris"
+    ],
+    sources: [
+      {
+        label: "AWS What's New (19 Kasım 2026) — Amazon Polly now supports voice cloning",
+        url: "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-polly-now-supports-voice-cloning/"
+      }
+    ]
+  },
+  {
+    slug: 'gemini-watch-duty-yangin-uyarisi',
+    category: 'haber',
+    topic: {
+      tr: "Yapay Zekâ ve Teknoloji",
+      en: "AI & Technology"
+    },
+    title: {
+      tr: "Gemini Orman Yangınlarını Daha Hızlı Tespit Etmeye Yardımcı Oluyor: Watch Duty Örneği",
+      en: "Gemini Helps Detect Wildfires Faster: The Watch Duty Example"
+    },
+    seoTitle: "Gemini ve Watch Duty: Orman Yangınlarında AI Tespiti | Dijital Hezarfen",
+    lead: {
+      tr: "Google ve Watch Duty, itfaiye telsizlerini AI ile analiz ederek yeni yangın bildirimlerini 30 saniyenin altında işaretleyebilen bir araç geliştirdi.",
+      en: "Google and Watch Duty built a Gemini-powered tool that analyzes noisy firefighter radio streams to flag new wildfire dispatches in under 30 seconds."
+    },
+    desc: {
+      tr: "Google ve Watch Duty, itfaiye telsizlerini AI ile analiz ederek yeni yangın bildirimlerini 30 saniyenin altında işaretleyebilen bir araç geliştirdi.",
+      en: "Google and Watch Duty use Gemini to transcribe noisy fire-dispatch radio streams and surface potential wildfire alerts to human teams in under 30 seconds."
+    },
+    date: {
+      tr: '23 Kasım 2026',
+      en: 'November 23, 2026'
+    },
+    eventDate: {
+      tr: '20 Kasım 2026',
+      en: 'November 20, 2026'
+    },
+    readTime: {
+      tr: '3 dk okuma',
+      en: '3 min read'
+    },
+    author: 'Dijital Hezarfen',
+    hideAuthorBio: true,
+    image: '/images/gemini-watch-duty-yangin-uyarisi-kapak.webp',
+    imageAlt: "Orman yangını telsiz frekanslarını yapay zekâ ile analiz ederek harita üzerinde işaretleyen komuta merkezi görseli.",
+    source: '/articles/gemini-watch-duty-yangin-uyarisi.txt',
+    publishedAt: '2026-11-23T13:16:00+03:00',
+    modifiedAt: '2026-11-23T13:16:00+03:00',
+    keywords: [
+      "Google Gemini",
+      "Watch Duty",
+      "orman yangini tespiti",
+      "telsiz analizi",
+      "gercek zamanli yapay zeka"
+    ],
+    color: 'from-amber-600/25 to-cyan-500/15',
+    accent: 'text-amber-400',
+    featured: false,
+    relatedSlugs: [
+      "nvidia-nemotron-sesli-yapay-zeka",
+      "google-gemini-ai-alisveris",
+      "signal-ai-ajanlari-gizlilik"
+    ],
+    sources: [
+      {
+        label: "Google Blog (20 Kasım 2026) — Watch Duty Gemini Tool",
+        url: "https://blog.google/company-news/outreach-and-initiatives/google-org/watch-duty-gemini-tool/"
+      }
+    ]
+  },
+  {
+    slug: 'google-gemini-ai-alisveris',
+    category: 'haber',
+    topic: {
+      tr: "Dijital Pazarlama",
+      en: "Digital Marketing"
+    },
+    title: {
+      tr: "Google Gemini ile Alışverişte Yeni Dönem: Aramadan Satın Almaya",
+      en: "A New Era of Shopping with Google Gemini: From Search to Checkout"
+    },
+    seoTitle: "Google Gemini ile AI Alışveriş ve Connected Apps | Dijital Hezarfen",
+    lead: {
+      tr: "Google, Gemini ve Arama üzerinden market alışverişini kolaylaştıran Connected Apps entegrasyonlarını duyurdu. AI destekli ticaret markaları nasıl etkileyecek?",
+      en: "Google announced Connected Apps integrations for Gemini and Search using UCP, bringing grocery shopping and checkout directly into AI interfaces."
+    },
+    desc: {
+      tr: "Google, Gemini ve Arama üzerinden market alışverişini kolaylaştıran Connected Apps entegrasyonlarını duyurdu. AI destekli ticaret markaları nasıl etkileyecek?",
+      en: "Google’s new Connected Apps integrations in Search and Gemini use the Universal Commerce Protocol to streamline shopping and reshape brand discovery."
+    },
+    date: {
+      tr: '23 Kasım 2026',
+      en: 'November 23, 2026'
+    },
+    eventDate: {
+      tr: '20 Kasım 2026',
+      en: 'November 20, 2026'
+    },
+    readTime: {
+      tr: '3 dk okuma',
+      en: '3 min read'
+    },
+    author: 'Dijital Hezarfen',
+    hideAuthorBio: true,
+    image: '/images/google-gemini-ai-alisveris-kapak.webp',
+    imageAlt: "Yapay zekâ destekli arama ve alışveriş yolculuğunu gösteren modern dijital ticaret görseli.",
+    source: '/articles/google-gemini-ai-alisveris.txt',
+    publishedAt: '2026-11-23T13:17:00+03:00',
+    modifiedAt: '2026-11-23T13:17:00+03:00',
+    keywords: [
+      "Google Gemini alisveris",
+      "Connected Apps",
+      "Universal Commerce Protocol",
+      "AI ticaret",
+      "dijital pazarlama",
+      "e-ticaret GEO"
+    ],
+    color: 'from-blue-600/25 to-amber-500/15',
+    accent: 'text-cyan-400',
+    featured: false,
+    relatedSlugs: [
+      "google-ai-mode-reklamlari-arama-ekonomisi",
+      "target-ask-target-ai-alisveris",
+      "cnn-agentic-advertising"
+    ],
+    sources: [
+      {
+        label: "Google Search Blog (20 Kasım 2026) — Connected Apps for Holiday Errands",
+        url: "https://blog.google/products-and-platforms/products/search/connected-apps-holiday-errands/"
+      }
+    ]
+  },
+  {
+    slug: 'meta-ai-bilim-uma-nitro',
+    category: 'haber',
+    topic: {
+      tr: "Yapay Zekâ ve Bilim",
+      en: "AI & Science"
+    },
+    title: {
+      tr: "Meta’nın Bilim İçin Açık Yapay Zekâ Hamlesi: UMA Nitro, Kimya ve Dijital Beyin",
+      en: "Meta’s Open AI Push for Science: UMA Nitro, Chemistry, and Digital Brain"
+    },
+    seoTitle: "Meta FAIR ve UMA Nitro: Bilim İçin Açık Yapay Zekâ | Dijital Hezarfen",
+    lead: {
+      tr: "Meta FAIR, UMA Nitro ve bilimsel araştırma araçlarıyla kimya, malzeme bilimi, matematik ve nörobilim alanlarındaki açık AI çalışmalarını anlattı.",
+      en: "Meta FAIR detailed its open AI for science initiatives including UMA Nitro atomic simulations, UMA Playground, ATLAS math library, and the Digital Brain Project."
+    },
+    desc: {
+      tr: "Meta FAIR, UMA Nitro ve bilimsel araştırma araçlarıyla kimya, malzeme bilimi, matematik ve nörobilim alanlarındaki açık AI çalışmalarını anlattı.",
+      en: "Meta FAIR highlights open-source scientific AI milestones across atomic modeling with UMA Nitro, chemistry education, formal math, and neuroscience."
+    },
+    date: {
+      tr: '23 Kasım 2026',
+      en: 'November 23, 2026'
+    },
+    eventDate: {
+      tr: '20 Kasım 2026',
+      en: 'November 20, 2026'
+    },
+    readTime: {
+      tr: '3 dk okuma',
+      en: '3 min read'
+    },
+    author: 'Dijital Hezarfen',
+    hideAuthorBio: true,
+    image: '/images/meta-ai-bilim-uma-nitro-kapak.webp',
+    imageAlt: "Atomik kristal simülasyonu ve nöral ağ yollarını birleştiren bilimsel yapay zekâ kapak görseli.",
+    source: '/articles/meta-ai-bilim-uma-nitro.txt',
+    publishedAt: '2026-11-23T13:18:00+03:00',
+    modifiedAt: '2026-11-23T13:18:00+03:00',
+    keywords: [
+      "Meta FAIR",
+      "UMA Nitro",
+      "AI for Science",
+      "atomik simulasyon",
+      "Digital Brain Project",
+      "acik kaynak yapay zeka"
+    ],
+    color: 'from-indigo-600/25 to-cyan-500/15',
+    accent: 'text-indigo-400',
+    featured: false,
+    relatedSlugs: [
+      "openai-medchembench-ilac-kesfi",
+      "harmonic-aristotle-formal-verification",
+      "meta-ai-yatirimlari-sermaye-verimliligi"
+    ],
+    sources: [
+      {
+        label: "Meta Newsroom (20 Kasım 2026) — Advancing Science Together",
+        url: "https://about.fb.com/news/2026/11/advancing-science-together-highlights-from-the-open-source-ai-for-science-summit/"
+      }
+    ]
+  },
+  {
+    slug: 'openai-medchembench-ilac-kesfi',
+    category: 'haber',
+    topic: {
+      tr: "Yapay Zekâ ve Biyoteknoloji",
+      en: "AI & Biotech"
+    },
+    title: {
+      tr: "OpenAI MedChemBench’i Tanıttı: Yapay Zekâ İlaç Keşfinde Ne Kadar İyi?",
+      en: "OpenAI Introduces MedChemBench: How Good Is AI at Drug Discovery?"
+    },
+    seoTitle: "OpenAI MedChemBench: Yapay Zekâ ve İlaç Keşfi Testi | Dijital Hezarfen",
+    lead: {
+      tr: "OpenAI’ın MedChemBench testi, AI modellerinin molekül yapılarını, deney sonuçlarını ve ilaç adayı seçimlerini değerlendirme becerisini ölçüyor.",
+      en: "OpenAI’s MedChemBench evaluates how well AI models interpret molecular structures, experimental assays, and multi-step medicinal chemistry reasoning."
+    },
+    desc: {
+      tr: "OpenAI’ın MedChemBench testi, AI modellerinin molekül yapılarını, deney sonuçlarını ve ilaç adayı seçimlerini değerlendirme becerisini ölçüyor.",
+      en: "OpenAI’s MedChemBench benchmarks AI models across 99 medicinal chemistry problems drawn from published papers and patents."
+    },
+    date: {
+      tr: '23 Kasım 2026',
+      en: 'November 23, 2026'
+    },
+    eventDate: {
+      tr: '20 Kasım 2026',
+      en: 'November 20, 2026'
+    },
+    readTime: {
+      tr: '3 dk okuma',
+      en: '3 min read'
+    },
+    author: 'Dijital Hezarfen',
+    hideAuthorBio: true,
+    image: '/images/openai-medchembench-ilac-kesfi-kapak.webp',
+    imageAlt: "Tıbbi kimya ve ilaç adayı molekül analizini simgeleyen fütüristik laboratuvar görseli.",
+    source: '/articles/openai-medchembench-ilac-kesfi.txt',
+    publishedAt: '2026-11-23T13:19:00+03:00',
+    modifiedAt: '2026-11-23T13:19:00+03:00',
+    keywords: [
+      "OpenAI MedChemBench",
+      "ilac kesfi",
+      "tibbi kimya",
+      "GPT-6.2 Astra",
+      "biyoteknoloji yapay zeka"
+    ],
+    color: 'from-emerald-600/25 to-cyan-500/15',
+    accent: 'text-emerald-400',
+    featured: false,
+    relatedSlugs: [
+      "meta-ai-bilim-uma-nitro",
+      "gsk-onkoloji-klinik-arastirma-stratejisi",
+      "gilead-pepstar-ilac-teknoloji-satin-alma"
+    ],
+    sources: [
+      {
+        label: "OpenAI (20 Kasım 2026) — Introducing MedChemBench",
+        url: "https://openai.com/index/introducing-medchembench/"
+      }
+    ]
+  },
+  {
+    slug: 'openai-model-router-politikasi',
+    category: 'haber',
+    topic: {
+      tr: "Yapay Zekâ ve Yazılım",
+      en: "AI & Software"
+    },
+    title: {
+      tr: "OpenAI Model Router ve AI Gateway Kurallarını Değiştirdi: Geliştiricileri Ne Bekliyor?",
+      en: "OpenAI Updates Model Router and AI Gateway Rules: What Awaits Developers?"
+    },
+    seoTitle: "OpenAI Model Router ve AI Gateway Politika Değişikliği | Dijital Hezarfen",
+    lead: {
+      tr: "OpenAI’ın 20 Kasım 2026’da yürürlüğe giren kullanım politikası, model yönlendiricileri ve AI gateway hizmetleri için yeni onay şartları getiriyor.",
+      en: "OpenAI’s updated policy taking effect November 20, 2026 introduces review and approval requirements for model routers and AI gateways."
+    },
+    desc: {
+      tr: "OpenAI’ın 20 Kasım 2026’da yürürlüğe giren kullanım politikası, model yönlendiricileri ve AI gateway hizmetleri için yeni onay şartları getiriyor.",
+      en: "OpenAI requires model routers and AI gateway services offering direct model access to pass review and compliance checks under its updated usage policy."
+    },
+    date: {
+      tr: '23 Kasım 2026',
+      en: 'November 23, 2026'
+    },
+    eventDate: {
+      tr: '20 Kasım 2026',
+      en: 'November 20, 2026'
+    },
+    readTime: {
+      tr: '3 dk okuma',
+      en: '3 min read'
+    },
+    author: 'Dijital Hezarfen',
+    hideAuthorBio: true,
+    image: '/images/openai-model-router-politikasi-kapak.webp',
+    imageAlt: "Çoklu yapay zekâ model yönlendirme ve güvenlik kapısını simgeleyen fiber optik ağ görseli.",
+    source: '/articles/openai-model-router-politikasi.txt',
+    publishedAt: '2026-11-23T13:20:00+03:00',
+    modifiedAt: '2026-11-23T13:20:00+03:00',
+    keywords: [
+      "OpenAI model router",
+      "AI gateway",
+      "SafetyIDs",
+      "API kullanim politikasi",
+      "coklu model mimarisi"
+    ],
+    color: 'from-violet-600/25 to-cyan-500/15',
+    accent: 'text-violet-400',
+    featured: false,
+    relatedSlugs: [
+      "sap-model-routing-ai-maliyet-optimizasyonu",
+      "microsoft-openai-10-milyar-dolar-gelir",
+      "nvidia-openshell-ai-agent-guvenligi"
+    ],
+    sources: [
+      {
+        label: "OpenAI (2026) — Broad Access Through Consistent Standards",
+        url: "https://openai.com/index/broad-access-through-consistent-standards/"
+      }
+    ]
+  },
+  {
+    slug: 'signal-ai-ajanlari-gizlilik',
+    category: 'haber',
+    topic: {
+      tr: "Yapay Zekâ ve Siber Güvenlik",
+      en: "AI & Cybersecurity"
+    },
+    title: {
+      tr: "Signal’dan AI Ajanlarına Karşı Gizlilik Hamlesi: Telefonunuzdaki Yapay Zekâ Neleri Görebiliyor?",
+      en: "Signal’s Privacy Move Against AI Agents: What Can the AI on Your Phone See?"
+    },
+    seoTitle: "Signal’dan AI Ajanlarına Karşı Ekran Gizliliği Koruması | Dijital Hezarfen",
+    lead: {
+      tr: "Signal, işletim sistemlerine yerleşen AI ajanlarının özel mesajları ekran üzerinden okuyabilme riskine karşı yeni korumalar açıkladı.",
+      en: "Signal announced new screen-security protections to defend private messages against OS-level AI agents reading device screens."
+    },
+    desc: {
+      tr: "Signal, işletim sistemlerine yerleşen AI ajanlarının özel mesajları ekran üzerinden okuyabilme riskine karşı yeni korumalar açıkladı.",
+      en: "Signal expands screen-capture protections to iOS and Android to counter OS-integrated AI agents that can read decrypted messages on screen."
+    },
+    date: {
+      tr: '23 Kasım 2026',
+      en: 'November 23, 2026'
+    },
+    eventDate: {
+      tr: '20 Kasım 2026',
+      en: 'November 20, 2026'
+    },
+    readTime: {
+      tr: '3 dk okuma',
+      en: '3 min read'
+    },
+    author: 'Dijital Hezarfen',
+    hideAuthorBio: true,
+    image: '/images/signal-ai-ajanlari-gizlilik-kapak.webp',
+    imageAlt: "Akıllı telefon ekranını işletim sistemi düzeyindeki AI taramalarından koruyan dijital gizlilik kalkanı görseli.",
+    source: '/articles/signal-ai-ajanlari-gizlilik.txt',
+    publishedAt: '2026-11-23T13:21:00+03:00',
+    modifiedAt: '2026-11-23T13:21:00+03:00',
+    keywords: [
+      "Signal gizlilik",
+      "AI ajanlari",
+      "ekran guvenligi",
+      "uctan uca sifreleme",
+      "siber guvenlik"
+    ],
+    color: 'from-sky-600/25 to-rose-500/15',
+    accent: 'text-sky-400',
+    featured: false,
+    relatedSlugs: [
+      "nvidia-openshell-ai-agent-guvenligi",
+      "upwind-400-milyon-dolar-bulut-guvenligi",
+      "bilgisayar-kavrami-degisiyor"
+    ],
+    sources: [
+      {
+        label: "Signal Blog (20 Kasım 2026) — Protecting Your Privacy",
+        url: "https://signal.org/blog/protecting-your-privacy/"
+      }
+    ]
+  },
+  {
     slug: 'kapso-whatsapp-chatbot-codex-claude-code-kurulum',
     category: 'rehber',
     topic: {

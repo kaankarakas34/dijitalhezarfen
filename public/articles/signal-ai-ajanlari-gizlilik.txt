@@ -1,0 +1,21 @@
+Uçtan uca şifreli bir mesajlaşma uygulaması kullanıyor olabilirsiniz. Ancak telefonunuzdaki yapay zekâ asistanı mesajlarınızı ekrandan okuyabiliyorsa, gizlilik tartışması bambaşka bir noktaya taşınır.
+
+Signal, 20 Kasım 2026'da yayımladığı açıklamada [işletim sistemlerine entegre AI ajanlarının](/yayinlar/bilgisayar-kavrami-degisiyor) uygulama ekranlarını yakalamasına ilişkin kaygılarını paylaştı. Şirket, daha önce Windows'ta Microsoft Recall'a karşı kullandığı ekran görüntüsü engelleme yaklaşımını mobil sistemlerde de genişletiyor.
+
+## Risk tam olarak nerede?
+
+Uçtan uca şifreleme, mesajın aktarım sırasında korunmasını sağlar. Fakat mesaj kullanıcının ekranında görüntülendiğinde, ekranı okuma yetkisi bulunan başka bir sistem içeriği görebilir. Signal'ın işaret ettiği sorun, mesajlaşma şifrelemesinin kırılması değil, **işletim sistemi düzeyindeki erişim**.
+
+Signal, iOS 27'de ekran görüntüsü engellemeyi, uygun Android sürümlerinde ise AI asistanının ekranı okumaya çalıştığını algıladığında ekran güvenliğini etkinleştirmeyi hedefliyor. Kullanıcılar bazı korumaları ayarlardan kapatabiliyor.
+
+## Koruma neden tam değil?
+
+Signal, ekran görüntüsü engellemenin dosya sistemi veya başka erişim yollarını tek başına kapatmadığını açıkça kabul ediyor. Ayrıca macOS üzerinde aynı korumayı güvenilir biçimde uygulamak için yeterli işletim sistemi araçlarına sahip olmadığını belirtiyor.
+
+## AI geliştiricileri için ders
+
+Bilgisayar kullanan ajanlar daha yetenekli hale geldikçe uygulamaların [izin ve güvenlik modeli](/yayinlar/nvidia-openshell-ai-agent-guvenligi) de değişmek zorunda. “Kullanıcı izin verdi” yaklaşımı her zaman yeterli değil; hassas verilerin ajanlar tarafından hangi amaçla, ne kadar süreyle ve hangi sınırlar içinde işleneceği de açık olmalı.
+
+**Dijital Hezarfen yorumu:** Yapay zekâya bilgisayarımızı kullanma yetkisi verirken, ona farkında olmadan başka insanların özel verilerine erişim yetkisi de verebiliriz. Yeni nesil dijital güvenlik tartışmasının merkezinde bu ayrım var.
+
+**Kaynak / doğrulama başlangıç noktası:** [https://signal.org/blog/protecting-your-privacy/](https://signal.org/blog/protecting-your-privacy/)

@@ -17,6 +17,7 @@ const rawTemplateHtml = fs.readFileSync(templateHtmlPath, 'utf8');
 const importData = (relPath) => import(pathToFileURL(path.join(projectRoot, relPath)).href);
 
 const { articles, articleCategories } = await importData('src/data/articles.js');
+const { authors, getAuthorBySlug, getAuthorByName, authorText, getAuthorArticles } = await importData('src/data/authors.js');
 const { youtubeVideos } = await importData('src/data/youtubeVideos.js');
 const { faqData, faqCategories } = await importData('src/data/faqData.js');
 const {
@@ -101,6 +102,7 @@ function buildTrustNavFooterHtml() {
           <strong class="text-gray-200">Ekosistem:</strong>
           ${linkItem('/', 'Ana Sayfa')}
           ${linkItem('/yayinlar', 'Tüm Yayınlar')}
+          ${linkItem('/yazarlar', 'Yazarlar')}
           ${linkItem('/dijital-hezarfen', 'Dijital Hezarfen Nedir?')}
           ${linkItem('/hakkimizda', 'Hakkımızda')}
           ${linkItem('/medya', 'Medya &amp; YouTube')}
@@ -403,7 +405,7 @@ for (const art of articles) {
   const categoryLabel = articleCategories.find((c) => c.id === art.category)?.label.tr || 'Haberler';
   const topicLabel = art.topic?.tr || '';
   const leadText = art.lead?.tr || art.desc.tr;
-  const schemaType = art.category === 'haber' ? 'NewsArticle' : (art.category === 'rapor' ? 'TechArticle' : 'Article');
+  const schemaType = art.schemaType || (art.category === 'haber' ? 'NewsArticle' : (art.category === 'rapor' ? 'TechArticle' : 'Article'));
   const authorEntity = PERSON_ENTITIES[art.author];
   const resolvedAuthorBio = art.authorBio || authorEntity?.bio || '';
   const resolvedAuthorRole = art.authorRole || authorEntity?.jobTitle || 'Kurucu & Teknoloji Girişimcisi';
@@ -426,7 +428,7 @@ for (const art of articles) {
               '@id': `${SITE_ORIGIN}/#person-${slugify(art.author)}`,
               name: art.author,
               jobTitle: resolvedAuthorRole,
-              url: `${SITE_ORIGIN}/dijital-hezarfen`,
+              url: `${SITE_ORIGIN}${getAuthorByName(art.author)?.path || '/dijital-hezarfen'}`,
               ...(authorEntity?.sameAs?.length ? { sameAs: authorEntity.sameAs } : {})
             },
         publisher: buildOrganizationSchema(),
@@ -629,13 +631,14 @@ const homeJsonLd = {
   ]
 };
 
-const leadStory = ssgArticles.find((a) => a.slug === 'enron-karin-nakdin-ve-guvenin-denetimi') || authorEssays[0] || ssgArticles[0];
+const leadStory = ssgArticles.find((a) => a.featured && a.author === 'Yeşim Şahin Yaman') || ssgArticles.find((a) => a.slug === 'enron-karin-nakdin-ve-guvenin-denetimi') || authorEssays[0] || ssgArticles[0];
 const homeSemanticHtml = `
   <div class="min-h-screen bg-[#000000] text-gray-100">
     <header class="max-w-7xl mx-auto px-4 pt-6 pb-4 border-b border-white/10">
       <nav aria-label="Ana Menü" class="flex flex-wrap gap-4 text-sm text-gray-300">
         <a href="/">Dijital Hezarfen</a>
         <a href="/yayinlar">Yayınlarımız</a>
+        <a href="/yazarlar">Yazarlar</a>
         <a href="/akademi">Akademi</a>
         <a href="/uygulama">Uygulama</a>
         <a href="/buyume-yatirim">Büyüme &amp; Yatırım</a>
@@ -753,7 +756,35 @@ for (const route of CORE_SEO_ROUTES) {
 
   let extraSectionHtml = '';
 
-  if (route.path === '/yayinlar') {
+  if (route.path === '/yazarlar') {
+    graph[1]['@type'] = 'CollectionPage';
+    graph.push({
+      '@type': 'ItemList',
+      name: 'Dijital Hezarfen Yazarları',
+      itemListElement: authors.map((author, index) => ({ '@type': 'ListItem', position: index + 1, name: author.name, url: `${SITE_ORIGIN}${author.path}` }))
+    });
+    extraSectionHtml = `<section><h2>Yazarlarımız</h2><ul>${authors.map((author) => `<li><a href="${author.path}">${escapeHtml(author.name)}</a><p>${escapeHtml(authorText(author.summary) || 'Dijital Hezarfen yazarı')}</p></li>`).join('')}</ul></section>`;
+  } else if (route.path.startsWith('/yazarlar/')) {
+    const author = getAuthorBySlug(route.path.slice('/yazarlar/'.length));
+    const authorArticles = getAuthorArticles(author, ssgArticles);
+    const personId = `${SITE_ORIGIN}/#person-${author.slug}`;
+    graph[1]['@type'] = 'ProfilePage';
+    graph[1].mainEntity = { '@id': personId };
+    graph[2].itemListElement = [
+      { '@type': 'ListItem', position: 1, name: 'Ana Sayfa', item: `${SITE_ORIGIN}/` },
+      { '@type': 'ListItem', position: 2, name: 'Yazarlar', item: `${SITE_ORIGIN}/yazarlar` },
+      { '@type': 'ListItem', position: 3, name: author.name, item: routeUrl }
+    ];
+    graph.push({ '@type': 'Person', '@id': personId, name: author.name, url: routeUrl,
+      ...(authorText(author.biography) ? { description: authorText(author.biography) } : {}),
+      ...(authorText(author.role) ? { jobTitle: authorText(author.role) } : {}),
+      ...(author.linkedin ? { sameAs: [author.linkedin] } : {})
+    });
+    extraSectionHtml = `<p><a href="/yazarlar">Tüm yazarlar</a></p>
+      <section><h2>Hakkında</h2><p>${escapeHtml(authorText(author.biography) || 'Yazarın biyografisi yakında burada yer alacak.')}</p>
+      ${author.linkedin ? `<a href="${escapeHtml(author.linkedin)}" target="_blank" rel="noopener noreferrer">LinkedIn profili</a>` : ''}</section>
+      <section><h2>Yazıları</h2>${authorArticles.length ? `<ul>${authorArticles.map((article) => `<li><a href="/yayinlar/${article.slug}">${escapeHtml(article.title.tr)}</a><p>${escapeHtml(article.desc.tr)}</p></li>`).join('')}</ul>` : '<p>Yeni yazıları burada bulacaksınız.</p><a href="/yayinlar">Diğer yayınları keşfedin</a>'}</section>`;
+  } else if (route.path === '/yayinlar') {
     graph.push({
       '@type': 'ItemList',
       name: 'Dijital Hezarfen Yayınları',

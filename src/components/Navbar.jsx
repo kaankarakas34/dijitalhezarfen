@@ -30,6 +30,7 @@ export default function Navbar({ onOpenApplyModal, onNavigate, lang, onLanguageC
     ekosistemDesc: isTr ? 'Fikirden global büyümeye giden tüm yolda, akademi ve uygulama gücü tek bir çatı altında.' : 'Academy and application power under one roof, from idea to global growth.',
     
     publications: isTr ? 'Yayınlarımız' : 'Publications',
+    authors: isTr ? 'Yazarlar' : 'Authors',
     faq: isTr ? 'Sık Sorulan Sorular' : 'FAQ',
     
     about: isTr ? 'Hakkımızda' : 'About Us',
@@ -214,6 +215,10 @@ export default function Navbar({ onOpenApplyModal, onNavigate, lang, onLanguageC
               className="flex items-center px-4 py-3 rounded-xl text-sm font-semibold text-gray-300 hover:text-white hover:bg-white/3 transition-all duration-200"
             >
               {t.publications}
+            </a>
+
+            <a href="/yazarlar" onClick={(e) => handleNavClick(e, '/yazarlar')} className="flex items-center px-4 py-3 rounded-xl text-sm font-semibold text-gray-300 hover:text-white hover:bg-white/3 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-cyber-cyan">
+              {t.authors}
             </a>
 
             {/* Mega Menu 3: Hakkımızda */}
@@ -415,6 +420,9 @@ export default function Navbar({ onOpenApplyModal, onNavigate, lang, onLanguageC
           <div className="lg:hidden flex items-center">
             <button
               onClick={() => setIsOpen(!isOpen)}
+              aria-label={isTr ? (isOpen ? 'Menüyü kapat' : 'Menüyü aç') : (isOpen ? 'Close menu' : 'Open menu')}
+              aria-expanded={isOpen}
+              aria-controls="mobile-navigation"
               className="p-2 rounded-lg text-gray-400 hover:text-white hover:bg-white/5 focus:outline-none transition-colors"
             >
               {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -424,7 +432,7 @@ export default function Navbar({ onOpenApplyModal, onNavigate, lang, onLanguageC
       </div>
 
       {/* Mobile Drawer */}
-      <div className={`lg:hidden fixed inset-0 z-40 transform ${isOpen ? 'translate-x-0' : 'translate-x-full'} transition-transform duration-300 ease-in-out`}>
+      <div id="mobile-navigation" aria-hidden={!isOpen} inert={!isOpen} className={`lg:hidden fixed inset-0 z-40 transform ${isOpen ? 'translate-x-0' : 'translate-x-full'} transition-transform duration-300 ease-in-out`}>
         <div className="absolute inset-0 bg-[#0B0F19]/80 backdrop-blur-md" onClick={() => setIsOpen(false)}></div>
         
         <div className="absolute right-0 top-0 h-full w-80 bg-[#0C1220] border-l border-white/10 p-6 flex flex-col justify-between shadow-2xl">
@@ -461,6 +469,7 @@ export default function Navbar({ onOpenApplyModal, onNavigate, lang, onLanguageC
               <div className="space-y-1 pt-2 border-t border-white/5">
                 <div className="text-[10px] font-bold text-violet-400 uppercase tracking-wider px-2">{t.publications}</div>
                 <a href="/yayinlar" onClick={(e) => handleNavClick(e, '/yayinlar')} className="flex items-center gap-3 p-2 rounded-lg text-gray-300 hover:text-white hover:bg-white/5 text-xs font-semibold">{t.publications}</a>
+                <a href="/yazarlar" onClick={(e) => handleNavClick(e, '/yazarlar')} className="flex items-center gap-3 p-2 rounded-lg text-gray-300 hover:text-white hover:bg-white/5 text-xs font-semibold">{t.authors}</a>
               </div>
 
               {/* Hakkımızda */}

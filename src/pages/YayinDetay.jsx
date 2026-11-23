@@ -14,6 +14,7 @@ import {
   BookOpen
 } from 'lucide-react';
 import { articleCategories, articles, getArticleBySlug, localizedArticle } from '../data/articles';
+import { getAuthorByName, navigateAuthorLink } from '../data/authors';
 
 const siteName = 'Dijital Hezarfen';
 const siteBaseUrl = 'https://www.dijitalhezarfen.com';
@@ -78,7 +79,7 @@ function setJsonLd(article, categoryLabel, url, imageUrl) {
   }
 
   const articleCanonical = `${siteBaseUrl}${article.path}`;
-  const schemaType = article.category === 'haber' ? 'NewsArticle' : (article.category === 'rapor' ? 'TechArticle' : 'Article');
+  const schemaType = article.schemaType || (article.category === 'haber' ? 'NewsArticle' : (article.category === 'rapor' ? 'TechArticle' : 'Article'));
 
   const graph = [
     {
@@ -102,7 +103,7 @@ function setJsonLd(article, categoryLabel, url, imageUrl) {
             '@type': 'Person',
             name: article.author,
             jobTitle: article.authorRole || (article.author === 'Haydar Karakaş' ? 'Finansal & Mali Denetçi' : 'Kurucu & Teknoloji Girişimcisi'),
-            url: `${siteBaseUrl}/dijital-hezarfen`,
+            url: `${siteBaseUrl}${getAuthorByName(article.author)?.path || '/dijital-hezarfen'}`,
             sameAs: article.author === 'Kaan Karakaş' ? ['https://www.youtube.com/channel/UC0xVK9RzlDyFcVMm_iGiARA'] : undefined
           },
       publisher: {
@@ -962,7 +963,7 @@ export default function YayinDetay({ slug, lang, onNavigate }) {
               </span>
               <span className="inline-flex items-center gap-1.5 text-gray-300">
                 <UserRound className="w-3.5 h-3.5 text-cyan-400" />
-                Yazar: <span className="font-semibold text-white">{articleMeta.author}</span>
+                Yazar: {getAuthorByName(articleMeta.author) ? <a href={getAuthorByName(articleMeta.author).path} onClick={(event) => navigateAuthorLink(event, getAuthorByName(articleMeta.author).path, onNavigate)} className="font-semibold text-white hover:text-cyber-cyan underline-offset-4 hover:underline">{articleMeta.author}</a> : <span className="font-semibold text-white">{articleMeta.author}</span>}
               </span>
               {articleMeta.sources?.length ? (
                 <button
@@ -989,7 +990,7 @@ export default function YayinDetay({ slug, lang, onNavigate }) {
 
             {/* Social Share Bar */}
             <div className="mt-8 pt-6 border-t border-white/5 flex flex-wrap items-center justify-between gap-4">
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <span className="text-xs text-gray-400 flex items-center gap-1.5 mr-2">
                   <Share2 className="w-3.5 h-3.5 text-cyber-cyan" /> Paylaş:
                 </span>
@@ -1414,10 +1415,9 @@ export default function YayinDetay({ slug, lang, onNavigate }) {
               </p>
               <div className="flex items-center justify-center sm:justify-start gap-3 text-xs text-cyber-cyan font-semibold">
                 <a
-                  href="/dijital-hezarfen"
+                  href={getAuthorByName(articleMeta.author)?.path || '/dijital-hezarfen'}
                   onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate('/dijital-hezarfen');
+                    navigateAuthorLink(e, getAuthorByName(articleMeta.author)?.path || '/dijital-hezarfen', onNavigate);
                   }}
                   className="hover:underline flex items-center gap-1"
                 >
@@ -1425,10 +1425,9 @@ export default function YayinDetay({ slug, lang, onNavigate }) {
                 </a>
                 <span className="text-gray-600">•</span>
                 <a
-                  href="/yayinlar"
+                  href={getAuthorByName(articleMeta.author)?.path || '/yayinlar'}
                   onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate('/yayinlar');
+                    navigateAuthorLink(e, getAuthorByName(articleMeta.author)?.path || '/yayinlar', onNavigate);
                   }}
                   className="hover:underline flex items-center gap-1"
                 >

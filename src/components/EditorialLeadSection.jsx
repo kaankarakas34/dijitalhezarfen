@@ -24,6 +24,7 @@ export default function EditorialLeadSection({ lang = 'tr', onNavigate }) {
 
   const signatureEssays = useMemo(() => {
     const curatedOrder = [
+      'yapay-zeka-rontgeni-okur-peki-hastayi-kim-dinler',
       'enron-karin-nakdin-ve-guvenin-denetimi',
       'bir-sonraki-esiniz-humanoid-olabilir',
       'tim-cook-apple-miras',

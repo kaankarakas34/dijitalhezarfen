@@ -19,6 +19,14 @@
       "destination": "/yayinlar/:slug/index.html"
     },
     {
+      "source": "/yazarlar",
+      "destination": "/yazarlar/index.html"
+    },
+    {
+      "source": "/yazarlar/:slug",
+      "destination": "/yazarlar/:slug/index.html"
+    },
+    {
       "source": "/:path((?!otomasyon|assets|articles|images|yayinlar|favicon\\.svg|icons\\.svg|robots\\.txt|sitemap\\.xml|llms\\.txt|llms-full\\.txt).*)",
       "destination": "/index.html"
     }

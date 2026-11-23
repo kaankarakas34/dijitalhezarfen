@@ -66,6 +66,7 @@ export default function Footer({ onNavigate, lang }) {
     [t.colResources]: [
       { name: isTr ? 'YouTube & Podcast' : 'YouTube & Podcast', path: '/medya' },
       { name: isTr ? 'Yayınlarımız' : 'Publications', path: '/yayinlar' },
+      { name: isTr ? 'Yazarlar' : 'Authors', path: '/yazarlar' },
       { name: isTr ? 'Makaleler & Rehberler' : 'Articles & Guides', path: '/yayinlar' },
       { name: isTr ? 'Sık Sorulan Sorular' : 'FAQ', path: '/sik-sorulan-sorular' }
     ],

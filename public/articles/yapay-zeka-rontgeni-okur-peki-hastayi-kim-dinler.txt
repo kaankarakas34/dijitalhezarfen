@@ -1,0 +1,23 @@
+Bir muayene odası düşünün. Ekrandaki röntgende, yapay zekâ iki dişin arasına küçük bir kutu çizmiş. Hekim görüntüyü büyütmek üzereyken hastanın sesi geliyor. “Dişimden çok, koltuğa oturmaktan korkuyorum.” Hasta bunu söylerken hâlâ ayakta. Çantasının askısını iki eliyle tutuyor.
+
+Yirmi altı yıl diş hekimliği yaptıktan sonra böyle bir cümlenin muayenenin yönünü değiştirebileceğini biliyorum. “Neden korkuyorsunuz?” diye sormak kolay. Cevabı beklemek daha zor. Belki hasta yıllar önce canı yandığında elini kaldırmış, kimse fark etmemiştir. Belki de aletler ağzındayken “Bir dakika” diyememekten korkuyordur. Bazen koltuğu yatırmadan önce yapılacak en iyi şey, bir süre onu olduğu yerde bırakmaktır.
+
+İşin teknoloji tarafı da heyecan verici. Bazı yapay zekâ yazılımları, diş röntgenlerinde hekimin dikkatini incelemeye değer bölgelere çekebiliyor. Ekrandaki küçük kutu, “Buraya bir daha bak,” demeye yarıyor. Hekimin o bölgeyi nasıl değerlendireceği, muayenede gördüklerine ve hastadan duyduklarına da bağlı. Zaten hasta, röntgen çekilirken birkaç saniye kıpırdamadan durmayı başarmış olabilir. Biraz önce söylemek isteyip de söyleyemediği şeyi ise görüntüyü ne kadar büyütürsek büyütelim göremeyiz.
+
+Benim merak ettiğim, ekranda kazandığımız vaktin nereye gideceği. Diyelim ki bir yazılım hekime her muayenede iki dakika kazandırdı. O iki dakikayı hastanın sorusuna da ayırabiliriz, bekleme salonundan bir kişiyi daha çağırmak için de kullanabiliriz. Aynı teknoloji, iki ayrı klinikte bambaşka bir sonuç doğurabilir. Birinde hasta sözünü tamamlar. Ötekinde, “Bir şey daha soracaktım,” derken kapı açılır.
+
+Üstelik bekleme salonundaki insanların da haklı bir hesabı var. İçlerinden biri işten izin almış, diğeri çocuğunu okuldan almaya yetişecek. Randevuların zamanında işlemesi hepimizin işine gelir. Yine de muayenenin kaç dakika sürdüğünü ölçmek kolayken hastanın aklındaki soruyu sorup soramadığını kim kaydedecek? Teknolojiye ayırdığımız bütçeyi konuşurken o soruya da yer açmak isterim.
+
+Ekrandaki işaret bazen konuşmayı başlatabilir. Hekim monitörü hastaya doğru çevirir ve hangi bölgeye neden tekrar baktığını gösterir. Hasta da “Benim ağrıyan yerim öbür taraf,” der. Gayet sıradan bir cümle. Ama hekimin eli farede, gözü kutunun içindeyken odadaki en değerli bilgi o cümle olabilir.
+
+Bir de o kutunun ikna ediciliği var. Bilgisayar bir bölgeyi renkli çerçeveye alınca insanın orada kesin bir şey var sanası geliyor. Sunum yaparken bile önemli bulduğumuz cümlenin etrafına kutu çizeriz. Klinikte o kendinden emin görüntünün karşısında, “Bunu biraz daha inceleyelim,” diyebilmek değerli. Hastanın da ekrana bakıp “Bu işaret ne anlama geliyor?” diye sorabileceği bir ortam gerekir. Bir görüntüyü birlikte incelemek, onu birlikte anlamanın başlangıcı olabilir.
+
+Bir teknoloji girişimcisi bana, “Yeni yazılımımızla hekime zaman kazandırıyoruz,” dese, ürünü görmek isterim. Bir de muayene odasında o zamanın nasıl kullanıldığını izlemek isterim. Hasta ekrandaki görüntüyü anlayabiliyor mu? Hekim, yazılımın işaret ettiği alanın dışında rahatça gezinebiliyor mu? Sohbet tam da kişinin çekinerek soracağı yere gelmişken ekrana yeni bir uyarı düşüyor mu? Ben bir ürünün değerini düşünürken bunları da hesaba katardım.
+
+İlk sahnedeki hekim monitörü biraz yana çeviriyor. “Sizi en çok ne tedirgin ediyor?” Hasta ilk kez çantasını yere bırakıyor. “Durmanızı istersem durur musunuz?” Hekim, “Elinizi kaldırmanız yeter,” diyor. Hasta, daha oturmadan elini kaldırıyor. İkisi de gülüyor. Küçük bir prova yapmışlar gibi.
+
+Hasta koltuğa oturuyor. Hekim, “Hazır mısınız?” diye sorunca, “Biraz daha dik kalsam olur mu?” diyor. Koltuk olduğu yerde kalıyor. Hekim ekrandaki kutuyu gösterip neyi incelemek istediğini anlatıyor. Hasta bu kez çantasına uzanmadan soruyor. “Peki benim ağrıyan dişime de bakacak mısınız?” Hekim başını sallıyor. “Önce oradan başlayalım.”
+
+Muayene sırasında hasta bir kez elini kaldırıyor. Hekim elindeki aynayı çekince hasta doğrulup yutkunuyor. Birkaç saniye sonra başını koltuğa yaslıyor. “Tamam, şimdi devam edebiliriz,” diyor. Çıkarken çantasını almak için eğildiğinde, “En çok durmanızı isteyemezsem diye korkmuştum,” diye ekliyor.
+
+Bir yazılım röntgeni incelerken hekime iki dakika kazandırabiliyorsa, ben o iki dakikayı hastayla böyle kullanmak isterim. Ne gördüğümü anlatmaya, ağrının yerini yeniden sormaya, gerekirse koltuğun düğmesine basmadan biraz beklemeye. Çünkü o gün hastanın muayeneye devam edebilmesini sağlayan şey, elini kaldırdığında hekimin gerçekten durduğunu görmesiydi.

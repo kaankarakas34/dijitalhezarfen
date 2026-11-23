@@ -4,7 +4,8 @@ import Footer from './components/Footer';
 import ApplicationModal from './components/ApplicationModal';
 import Home from './pages/Home';
 import { getArticleBySlug } from './data/articles';
-import { SITE_ORIGIN, getRouteSeoMeta } from './data/seoRoutes';
+import { SITE_ORIGIN, DEFAULT_OG_IMAGE, getRouteSeoMeta } from './data/seoRoutes';
+import { authors, getAuthorBySlug, authorText } from './data/authors';
 
 // Lazy-loaded routes for lean initial JS bundle & fast homepage LCP
 const About = lazy(() => import('./pages/About'));
@@ -33,6 +34,8 @@ const Kurumsal = lazy(() => import('./pages/Kurumsal'));
 const Medya = lazy(() => import('./pages/Medya'));
 const Yayinlar = lazy(() => import('./pages/Yayinlar'));
 const YayinDetay = lazy(() => import('./pages/YayinDetay'));
+const Yazarlar = lazy(() => import('./pages/Yazarlar'));
+const YazarDetay = lazy(() => import('./pages/YazarDetay'));
 const Basvur = lazy(() => import('./pages/Basvur'));
 const Iletisim = lazy(() => import('./pages/Iletisim'));
 const Sss = lazy(() => import('./pages/Sss'));
@@ -75,6 +78,41 @@ function App() {
       document.head.appendChild(canonicalEl);
     }
     canonicalEl.setAttribute('href', canonicalHref);
+
+    // Clear article metadata when returning to an author or other landing page.
+    document.head.querySelector('#article-json-ld')?.remove();
+    const socialMeta = {
+      'og:title': meta.title, 'og:description': meta.description,
+      'og:url': canonicalHref, 'og:type': 'website', 'og:image': DEFAULT_OG_IMAGE,
+      'twitter:title': meta.title, 'twitter:description': meta.description, 'twitter:image': DEFAULT_OG_IMAGE
+    };
+    Object.entries(socialMeta).forEach(([key, content]) => {
+      const attribute = key.startsWith('og:') ? 'property' : 'name';
+      let element = document.head.querySelector(`meta[${attribute}="${key}"]`);
+      if (!element) {
+        element = document.createElement('meta');
+        element.setAttribute(attribute, key);
+        document.head.appendChild(element);
+      }
+      element.setAttribute('content', content);
+    });
+
+    const author = getAuthorBySlug(clean.slice('/yazarlar/'.length));
+    const schema = { '@context': 'https://schema.org', '@type': author ? 'ProfilePage' : clean === '/yazarlar' ? 'CollectionPage' : 'WebPage', url: canonicalHref, name: meta.title, description: meta.description };
+    if (author) schema.mainEntity = {
+      '@type': 'Person', '@id': `${SITE_ORIGIN}/#person-${author.slug}`, name: author.name, url: canonicalHref,
+      ...(authorText(author.biography) ? { description: authorText(author.biography) } : {}),
+      ...(author.linkedin ? { sameAs: [author.linkedin] } : {})
+    };
+    if (clean === '/yazarlar') schema.mainEntity = { '@type': 'ItemList', itemListElement: authors.map((item, index) => ({ '@type': 'ListItem', position: index + 1, name: item.name, url: `${SITE_ORIGIN}${item.path}` })) };
+    if (clean === '/yazarlar' || clean.startsWith('/yazarlar/')) {
+      const element = document.head.querySelector('#page-json-ld') || document.createElement('script');
+      element.id = 'page-json-ld';
+      element.type = 'application/ld+json';
+      element.textContent = JSON.stringify(schema);
+      if (!element.isConnected) document.head.appendChild(element);
+      return () => element.remove();
+    }
   }, [currentPath]);
 
   useEffect(() => {
@@ -174,6 +212,9 @@ function App() {
 
   const renderPage = () => {
     const cleanPath = currentPath.replace(/\/+$/, '') || '/';
+    if (cleanPath.startsWith('/yazarlar/')) {
+      return <YazarDetay slug={cleanPath.slice('/yazarlar/'.length)} lang={lang} onNavigate={handleNavigate} />;
+    }
     if (cleanPath.startsWith('/yayinlar/')) {
       return <YayinDetay slug={cleanPath.replace('/yayinlar/', '')} lang={lang} onNavigate={handleNavigate} />;
     }
@@ -241,6 +282,8 @@ function App() {
         return <Medya lang={lang} onNavigate={handleNavigate} />;
       case '/yayinlar':
         return <Yayinlar lang={lang} onNavigate={handleNavigate} />;
+      case '/yazarlar':
+        return <Yazarlar lang={lang} onNavigate={handleNavigate} />;
       case '/etkinlikler':
         return <Yayinlar lang={lang} onNavigate={handleNavigate} />;
       case '/icerikler':

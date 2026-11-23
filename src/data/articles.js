@@ -8,6 +8,40 @@ export const articleCategories = [
 
 export const articles = [
   {
+    slug: 'yapay-zeka-rontgeni-okur-peki-hastayi-kim-dinler',
+    category: 'rapor',
+    schemaType: 'Article',
+    topic: { tr: 'Yapay Zekâ ve İnsan', en: 'AI & Human Connection' },
+    title: {
+      tr: 'Yapay Zekâ Röntgeni Okur, Peki Hastayı Kim Dinler?',
+      en: 'AI Reads the X-Ray, But Who Listens to the Patient?'
+    },
+    seoTitle: 'Yapay Zekâ Röntgeni Okur, Peki Hastayı Kim Dinler? | Dijital Hezarfen',
+    desc: {
+      tr: 'Yeşim Şahin Yaman, diş hekimliğinde yapay zekânın kazandırdığı zamanı ve hastayı dinlemenin muayenedeki yerini anlatıyor.',
+      en: 'Yeşim Şahin Yaman reflects on the time AI saves in dentistry and the importance of listening to the patient.'
+    },
+    lead: {
+      tr: 'Benim merak ettiğim, ekranda kazandığımız vaktin nereye gideceği.',
+      en: 'What I wonder is where the time we save on screen will go.'
+    },
+    date: { tr: '23 Kasım 2026', en: 'November 23, 2026' },
+    readTime: { tr: '4 dk okuma', en: '4 min read' },
+    author: 'Yeşim Şahin Yaman',
+    authorRole: 'Yazar',
+    authorBio: 'Dijital Hezarfen yazarı.',
+    image: '/images/yapay-zeka-rontgeni-okur-peki-hastayi-kim-dinler-kapak.webp',
+    imageAlt: 'Diş röntgeni ekranının yanında hastasını dinleyen hekim ve durma işareti olarak elini kaldıran hasta; yapay zekâ ile üretilmiş temsili kapak görseli.',
+    source: '/articles/yapay-zeka-rontgeni-okur-peki-hastayi-kim-dinler.txt',
+    publishedAt: '2026-11-23T13:29:00+03:00',
+    modifiedAt: '2026-11-23T13:29:00+03:00',
+    keywords: ['Yeşim Şahin Yaman', 'diş hekimliğinde yapay zekâ', 'hekim hasta iletişimi', 'röntgen analizi', 'hasta deneyimi'],
+    color: 'from-cyan-600/25 to-slate-500/15',
+    accent: 'text-cyan-400',
+    featured: true,
+    relatedSlugs: ['insani-insan-yapan-sey-aslinda-zihnidir', 'bir-sonraki-esiniz-humanoid-olabilir']
+  },
+  {
     slug: 'amazon-polly-ses-klonlama',
     category: 'haber',
     topic: {

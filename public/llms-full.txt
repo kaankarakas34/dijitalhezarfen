@@ -6,6 +6,26 @@
 
 ## 1. Kurumsal Kimlik ve Çekirdek Sayfalar
 
+### Yazarlar
+- URL: https://www.dijitalhezarfen.com/yazarlar
+- Özet: Dijital Hezarfen yazarları Kaan Karakaş, Haydar Karakaş, Deniz Tören ve Yeşim Şahin Yaman ile tanışın; profillerini ve yazılarını keşfedin.
+
+### Kaan Karakaş
+- URL: https://www.dijitalhezarfen.com/yazarlar/kaan-karakas
+- Özet: Kaan Karakaş — Dijital Hezarfen yazar profili ve yayımlanan yazıları.
+
+### Haydar Karakaş
+- URL: https://www.dijitalhezarfen.com/yazarlar/haydar-karakas
+- Özet: Haydar Karakaş — Dijital Hezarfen yazar profili ve yayımlanan yazıları.
+
+### Deniz Tören
+- URL: https://www.dijitalhezarfen.com/yazarlar/deniz-toren
+- Özet: Deniz Tören — Dijital Hezarfen yazar profili ve yayımlanan yazıları.
+
+### Yeşim Şahin Yaman
+- URL: https://www.dijitalhezarfen.com/yazarlar/yesim-sahin-yaman
+- Özet: Yeşim Şahin Yaman — Dijital Hezarfen yazar profili ve yayımlanan yazıları.
+
 ### Dijital Hezarfen: Teknoloji, Finans ve Girişimcilik Yayınları
 - URL: https://www.dijitalhezarfen.com/
 - Özet: Kaan Karakaş ve Haydar Karakaş imzalı derinlemesine teknoloji, finans ve girişimcilik analizleri; Akademi, Uygulama ve Büyüme & Yatırım ekosistemi.
@@ -142,7 +162,15 @@
 - URL: https://www.dijitalhezarfen.com/acik-kaynak-kutuphanesi
 - Özet: Girişimciler ve ekipler için yapay zekâ, otomasyon, yazılım geliştirme, pazarlama ve analiz alanında derlenmiş açık kaynak araç kütüphanesi.
 
-## 2. Yayınlar Kataloğu (47 Tam Makale)
+## 2. Yayınlar Kataloğu (48 Tam Makale)
+
+### Yapay Zekâ Röntgeni Okur, Peki Hastayı Kim Dinler?
+- URL: https://www.dijitalhezarfen.com/yayinlar/yapay-zeka-rontgeni-okur-peki-hastayi-kim-dinler
+- Yazar: Yeşim Şahin Yaman
+- Yayın Tarihi: 2026-11-23T13:29:00+03:00
+- Okuma Süresi: 4 dk okuma
+- Özet: Yeşim Şahin Yaman, diş hekimliğinde yapay zekânın kazandırdığı zamanı ve hastayı dinlemenin muayenedeki yerini anlatıyor.
+- Anahtar Kelimeler: Yeşim Şahin Yaman, diş hekimliğinde yapay zekâ, hekim hasta iletişimi, röntgen analizi, hasta deneyimi
 
 ### Amazon Polly Ses Klonlamayı Açtı: Markaların Kendi Yapay Zekâ Sesi Olacak
 - URL: https://www.dijitalhezarfen.com/yayinlar/amazon-polly-ses-klonlama

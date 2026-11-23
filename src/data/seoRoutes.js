@@ -1,3 +1,5 @@
+import { authors, authorText } from './authors.js';
+
 export const SITE_ORIGIN = 'https://www.dijitalhezarfen.com';
 export const SITE_NAME = 'Dijital Hezarfen';
 export const DEFAULT_OG_IMAGE = `${SITE_ORIGIN}/images/enron-karin-nakdin-ve-guvenin-denetimi.png`;
@@ -12,19 +14,37 @@ export const PERSON_ENTITIES = {
     name: 'Kaan Karakaş',
     jobTitle: 'Kurucu & Teknoloji Girişimcisi',
     bio: 'Dijital Hezarfen ekosisteminin kurucusu. Yapay zekâ destekli ürün geliştirme, büyüme stratejisi (RevOps), girişimcilik ve teknoloji ekonomisi alanlarında yayınlar hazırlamakta ve kuruculara mentorluk yapmaktadır.',
-    url: `${SITE_ORIGIN}/dijital-hezarfen`,
+    url: `${SITE_ORIGIN}/yazarlar/kaan-karakas`,
     sameAs: [YOUTUBE_CHANNEL]
   },
   'Haydar Karakaş': {
     name: 'Haydar Karakaş',
     jobTitle: 'Finansal & Mali Denetçi',
     bio: 'Finansal raporlama, bağımsız denetim, muhasebe hileleri, bilanço ve nakit akış analizi ile kurumsal yönetişim üzerine uzmanlaşmış mali denetçi ve araştırmacı yazar.',
-    url: `${SITE_ORIGIN}/dijital-hezarfen`,
+    url: `${SITE_ORIGIN}/yazarlar/haydar-karakas`,
     sameAs: []
   }
 };
 
 export const CORE_SEO_ROUTES = [
+  {
+    path: '/yazarlar',
+    priority: '0.8',
+    changefreq: 'weekly',
+    title: 'Yazarlar | Dijital Hezarfen',
+    description: 'Dijital Hezarfen yazarları Kaan Karakaş, Haydar Karakaş, Deniz Tören ve Yeşim Şahin Yaman ile tanışın; profillerini ve yazılarını keşfedin.',
+    h1: 'Yazarlar',
+    lead: 'Dijital Hezarfen’de yazan isimleri tanıyın, yazılarını keşfedin.'
+  },
+  ...authors.map((author) => ({
+    path: author.path,
+    priority: '0.7',
+    changefreq: 'weekly',
+    title: `${author.name} | Yazarlar — Dijital Hezarfen`,
+    description: authorText(author.summary) || `${author.name} — Dijital Hezarfen yazar profili ve yayımlanan yazıları.`,
+    h1: author.name,
+    lead: authorText(author.role) || 'Dijital Hezarfen yazarı'
+  })),
   {
     path: '/',
     priority: '1.0',
@@ -384,5 +404,11 @@ export function getRouteSeoMeta(pathname) {
     '/acik-kaynak-araclar': '/acik-kaynak-kutuphanesi'
   };
   const target = aliasMap[clean] || clean;
-  return CORE_SEO_ROUTES.find((r) => r.path === target) || CORE_SEO_ROUTES[0];
+  if (target.startsWith('/yazarlar/')) {
+    return CORE_SEO_ROUTES.find((r) => r.path === target) || {
+      title: 'Yazar bulunamadı | Dijital Hezarfen',
+      description: 'Aradığınız yazar profiline ulaşılamıyor. Dijital Hezarfen yazarlarını keşfedin.'
+    };
+  }
+  return CORE_SEO_ROUTES.find((r) => r.path === target) || CORE_SEO_ROUTES.find((r) => r.path === '/');
 }

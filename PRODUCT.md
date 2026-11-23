@@ -13,7 +13,7 @@ The user supplied these names:
 - Deniz Tören
 - Yeşim Şahin Yaman
 
-The user will supply biographies and LinkedIn profiles separately. Keep these fields empty until supplied; use initials until actual portraits are provided. Existing article content retains its existing attribution.
+The user supplies biographies and LinkedIn profiles separately. Yeşim Şahin Yaman's supplied biography and portrait are now available; her LinkedIn URL and the other authors' profile details remain pending. Keep unsupplied fields empty and use initials until actual portraits are provided. Existing article content retains its existing attribution.
 
 ## First Yeşim Şahin Yaman publication
 

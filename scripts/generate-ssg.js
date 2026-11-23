@@ -407,8 +407,9 @@ for (const art of articles) {
   const leadText = art.lead?.tr || art.desc.tr;
   const schemaType = art.schemaType || (art.category === 'haber' ? 'NewsArticle' : (art.category === 'rapor' ? 'TechArticle' : 'Article'));
   const authorEntity = PERSON_ENTITIES[art.author];
-  const resolvedAuthorBio = art.authorBio || authorEntity?.bio || '';
-  const resolvedAuthorRole = art.authorRole || authorEntity?.jobTitle || 'Kurucu & Teknoloji Girişimcisi';
+  const authorProfile = getAuthorByName(art.author);
+  const resolvedAuthorBio = authorText(authorProfile?.summary) || art.authorBio || authorEntity?.bio || '';
+  const resolvedAuthorRole = authorText(authorProfile?.role) || art.authorRole || authorEntity?.jobTitle || 'Yazar';
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -427,6 +428,7 @@ for (const art of articles) {
               '@type': 'Person',
               '@id': `${SITE_ORIGIN}/#person-${slugify(art.author)}`,
               name: art.author,
+              ...(authorProfile?.image ? { image: `${SITE_ORIGIN}${authorProfile.image}` } : {}),
               jobTitle: resolvedAuthorRole,
               url: `${SITE_ORIGIN}${getAuthorByName(art.author)?.path || '/dijital-hezarfen'}`,
               ...(authorEntity?.sameAs?.length ? { sameAs: authorEntity.sameAs } : {})
@@ -540,7 +542,7 @@ for (const art of articles) {
         ${art.author !== SITE_NAME && !art.hideAuthorBio ? `
           <section class="mt-12 rounded-2xl border border-white/10 bg-[#0C1220] p-6 flex items-start gap-4">
             <div class="w-16 h-16 rounded-xl bg-cyan-500/20 flex items-center justify-center text-cyan-300 font-bold text-xl shrink-0">
-              ${getInitials(art.author)}
+              ${authorProfile?.image ? `<img src="${escapeHtml(authorProfile.image)}" alt="${escapeHtml(art.author)}" width="64" height="64" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:${escapeHtml(authorProfile.imagePosition || 'center')};border-radius:inherit" />` : getInitials(art.author)}
             </div>
             <div>
               <h3 class="text-lg font-bold text-white">${escapeHtml(art.author)}</h3>
@@ -776,12 +778,14 @@ for (const route of CORE_SEO_ROUTES) {
       { '@type': 'ListItem', position: 3, name: author.name, item: routeUrl }
     ];
     graph.push({ '@type': 'Person', '@id': personId, name: author.name, url: routeUrl,
+      ...(author.image ? { image: `${SITE_ORIGIN}${author.image}` } : {}),
       ...(authorText(author.biography) ? { description: authorText(author.biography) } : {}),
       ...(authorText(author.role) ? { jobTitle: authorText(author.role) } : {}),
       ...(author.linkedin ? { sameAs: [author.linkedin] } : {})
     });
     extraSectionHtml = `<p><a href="/yazarlar">Tüm yazarlar</a></p>
-      <section><h2>Hakkında</h2><p>${escapeHtml(authorText(author.biography) || 'Yazarın biyografisi yakında burada yer alacak.')}</p>
+      ${author.image ? `<img src="${escapeHtml(author.image)}" alt="${escapeHtml(author.name)}" width="144" height="144" style="width:144px;height:144px;object-fit:cover;object-position:${escapeHtml(author.imagePosition || 'center')};border-radius:50%" />` : ''}
+      <section><h2>Hakkında</h2>${(authorText(author.biography) || 'Yazarın biyografisi yakında burada yer alacak.').split(/\n\s*\n/).map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join('')}
       ${author.linkedin ? `<a href="${escapeHtml(author.linkedin)}" target="_blank" rel="noopener noreferrer">LinkedIn profili</a>` : ''}</section>
       <section><h2>Yazıları</h2>${authorArticles.length ? `<ul>${authorArticles.map((article) => `<li><a href="/yayinlar/${article.slug}">${escapeHtml(article.title.tr)}</a><p>${escapeHtml(article.desc.tr)}</p></li>`).join('')}</ul>` : '<p>Yeni yazıları burada bulacaksınız.</p><a href="/yayinlar">Diğer yayınları keşfedin</a>'}</section>`;
   } else if (route.path === '/yayinlar') {

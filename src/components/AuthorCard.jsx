@@ -1,10 +1,10 @@
 import { authorText, navigateAuthorLink } from '../data/authors';
 import './authors.css';
 
-export function AuthorAvatar({ author, large = false }) {
+export function AuthorAvatar({ author, large = false, className = '' }) {
   return (
-    <div className={`author-avatar${large ? ' author-avatar-large' : ''}`} aria-hidden="true">
-      {author.image ? <img src={author.image} alt="" width="160" height="160" loading="lazy" /> : <span>{author.initials}</span>}
+    <div className={`author-avatar${large ? ' author-avatar-large' : ''} ${className}`} aria-hidden="true">
+      {author.image ? <img src={author.image} alt="" width="160" height="160" loading={large ? 'eager' : 'lazy'} style={{ objectPosition: author.imagePosition || 'center' }} /> : <span>{author.initials}</span>}
     </div>
   );
 }

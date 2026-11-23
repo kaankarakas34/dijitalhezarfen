@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { articleCategories, articles, getArticleBySlug, localizedArticle } from '../data/articles';
 import { getAuthorByName, navigateAuthorLink } from '../data/authors';
+import { AuthorAvatar } from '../components/AuthorCard';
 
 const siteName = 'Dijital Hezarfen';
 const siteBaseUrl = 'https://www.dijitalhezarfen.com';
@@ -102,6 +103,7 @@ function setJsonLd(article, categoryLabel, url, imageUrl) {
         : {
             '@type': 'Person',
             name: article.author,
+            ...(getAuthorByName(article.author)?.image ? { image: `${siteBaseUrl}${getAuthorByName(article.author).image}` } : {}),
             jobTitle: article.authorRole || (article.author === 'Haydar Karakaş' ? 'Finansal & Mali Denetçi' : 'Kurucu & Teknoloji Girişimcisi'),
             url: `${siteBaseUrl}${getAuthorByName(article.author)?.path || '/dijital-hezarfen'}`,
             sameAs: article.author === 'Kaan Karakaş' ? ['https://www.youtube.com/channel/UC0xVK9RzlDyFcVMm_iGiARA'] : undefined
@@ -1391,7 +1393,7 @@ export default function YayinDetay({ slug, lang, onNavigate }) {
           {/* Author E-E-A-T Bio Box */}
           {articleMeta.author !== 'Dijital Hezarfen' && !articleMeta.hideAuthorBio ? (
           <div className="mt-16 rounded-2xl border border-white/10 bg-gradient-to-br from-[#0C1220] to-[#080B12] p-6 sm:p-8 flex flex-col sm:flex-row items-center sm:items-start gap-6">
-            <div className="w-20 h-20 rounded-2xl bg-gradient-cyber p-0.5 shrink-0 shadow-lg shadow-cyan-500/10">
+            {getAuthorByName(articleMeta.author)?.image ? <AuthorAvatar author={getAuthorByName(articleMeta.author)} className="author-avatar-article" /> : <div className="w-20 h-20 rounded-2xl bg-gradient-cyber p-0.5 shrink-0 shadow-lg shadow-cyan-500/10">
               <div className="w-full h-full rounded-2xl bg-[#0B0F19] flex items-center justify-center text-cyber-cyan font-bold text-2xl font-mono">
                 {articleMeta.author
                   ?.split(' ')
@@ -1399,7 +1401,7 @@ export default function YayinDetay({ slug, lang, onNavigate }) {
                   .join('')
                   .toUpperCase() || 'DH'}
               </div>
-            </div>
+            </div>}
             <div className="text-center sm:text-left flex-1">
               <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 mb-1">
                 <h3 className="text-lg font-extrabold text-white">{articleMeta.author}</h3>

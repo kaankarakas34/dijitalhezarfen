@@ -1,3 +1,5 @@
+import { getAuthorByName, authorText } from './authors.js';
+
 export const articleCategories = [
   { id: 'hepsi', label: { tr: 'Tümü', en: 'All' } },
   { id: 'rapor', label: { tr: 'Analizler', en: 'Analyses' } },
@@ -3312,8 +3314,11 @@ export const articles = [
 
 export function localizedArticle(article, lang = 'tr') {
   const locale = lang === 'en' ? 'en' : 'tr';
+  const author = getAuthorByName(article.author);
   return {
     ...article,
+    authorRole: authorText(author?.role, locale) || article.authorRole,
+    authorBio: authorText(author?.summary, locale) || article.authorBio,
     title: article.title[locale],
     desc: article.desc[locale],
     lead: article.lead ? article.lead[locale] : article.desc[locale],

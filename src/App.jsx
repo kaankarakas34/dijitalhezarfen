@@ -101,6 +101,7 @@ function App() {
     const schema = { '@context': 'https://schema.org', '@type': author ? 'ProfilePage' : clean === '/yazarlar' ? 'CollectionPage' : 'WebPage', url: canonicalHref, name: meta.title, description: meta.description };
     if (author) schema.mainEntity = {
       '@type': 'Person', '@id': `${SITE_ORIGIN}/#person-${author.slug}`, name: author.name, url: canonicalHref,
+      ...(author.image ? { image: `${SITE_ORIGIN}${author.image}` } : {}),
       ...(authorText(author.biography) ? { description: authorText(author.biography) } : {}),
       ...(author.linkedin ? { sameAs: [author.linkedin] } : {})
     };

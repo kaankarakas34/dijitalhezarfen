@@ -3,6 +3,7 @@ import PageHero from '../components/UI/PageHero';
 import YoutubeShowcaseSection from '../components/YoutubeShowcaseSection';
 import { BookOpen, PlayCircle, FileText, Share2, ArrowUpRight } from 'lucide-react';
 import { YOUTUBE_CHANNEL_URL } from '../data/youtubeVideos';
+import { buildMediaVideoSchema } from '../data/publicationSchema';
 
 function UsersIcon(props) {
   return (
@@ -36,6 +37,9 @@ export default function Medya({ lang = 'tr', onNavigate }) {
 
   return (
     <div className="bg-[#000000] text-gray-100 min-h-screen">
+      <script type="application/ld+json">{JSON.stringify({
+        '@context': 'https://schema.org', '@graph': buildMediaVideoSchema()
+      }).replaceAll('<', '\\u003c')}</script>
       <PageHero
         badge="Medya & Yayınlar"
         title="Bilgiyi sınıfların dışına taşıyoruz."
@@ -46,7 +50,7 @@ export default function Medya({ lang = 'tr', onNavigate }) {
         onSecondaryClick={() => onNavigate('/yayinlar')}
       />
 
-      <YoutubeShowcaseSection lang={lang} onNavigate={onNavigate} />
+      <YoutubeShowcaseSection lang={lang} onNavigate={onNavigate} showAllByDefault />
 
       <section className="py-20 border-b border-white/10 bg-[#0A0D17]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

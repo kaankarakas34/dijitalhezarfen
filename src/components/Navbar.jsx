@@ -1,6 +1,7 @@
 import React, { useState, useRef } from 'react';
 import { Menu, X, ChevronDown, BookOpen, Layers, TrendingUp, Users, Award, Briefcase, UserPlus } from 'lucide-react';
 import logoWhite from '../../logo/Dijital Hezarfen (8).png';
+import { kaanProfileRoutes } from '../data/kaanIdentity';
 
 export default function Navbar({ onOpenApplyModal, onNavigate, lang, onLanguageChange }) {
   const [isOpen, setIsOpen] = useState(false);
@@ -8,6 +9,7 @@ export default function Navbar({ onOpenApplyModal, onNavigate, lang, onLanguageC
   const timeoutRef = useRef(null);
 
   const isTr = lang === 'tr';
+  const profilePath = kaanProfileRoutes[isTr ? 'tr' : 'en'].path;
   const t = {
     programs: isTr ? 'Programlar & Hizmetler' : 'Programs & Services',
     academy: isTr ? 'Akademi' : 'Academy',
@@ -31,6 +33,7 @@ export default function Navbar({ onOpenApplyModal, onNavigate, lang, onLanguageC
     
     publications: isTr ? 'Yayınlarımız' : 'Publications',
     authors: isTr ? 'Yazarlar' : 'Authors',
+    profile: isTr ? 'Ben Kimim?' : 'About Kaan',
     faq: isTr ? 'Sık Sorulan Sorular' : 'FAQ',
     
     about: isTr ? 'Hakkımızda' : 'About Us',
@@ -78,6 +81,7 @@ export default function Navbar({ onOpenApplyModal, onNavigate, lang, onLanguageC
   };
 
   const handleNavClick = (e, path) => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
     setIsOpen(false);
     setActiveMenu(null);
@@ -103,7 +107,7 @@ export default function Navbar({ onOpenApplyModal, onNavigate, lang, onLanguageC
           </div>
 
           {/* Desktop Menu */}
-          <div className="hidden lg:flex items-center space-x-1">
+          <div className="hidden xl:flex items-center space-x-1">
             
             {/* Mega Menu 1: Programlar & Hizmetler */}
             <div 
@@ -219,6 +223,9 @@ export default function Navbar({ onOpenApplyModal, onNavigate, lang, onLanguageC
 
             <a href="/yazarlar" onClick={(e) => handleNavClick(e, '/yazarlar')} className="flex items-center px-4 py-3 rounded-xl text-sm font-semibold text-gray-300 hover:text-white hover:bg-white/3 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-cyber-cyan">
               {t.authors}
+            </a>
+            <a href={profilePath} onClick={(e) => handleNavClick(e, profilePath)} className="flex items-center whitespace-nowrap px-3 py-3 rounded-xl text-sm font-semibold text-cyber-cyan hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-cyber-cyan">
+              {t.profile}
             </a>
 
             {/* Mega Menu 3: Hakkımızda */}
@@ -401,7 +408,7 @@ export default function Navbar({ onOpenApplyModal, onNavigate, lang, onLanguageC
           </div>
 
           {/* Action CTA Button & Language Switcher */}
-          <div className="hidden lg:flex items-center">
+          <div className="hidden xl:flex items-center">
             <button
               onClick={() => onLanguageChange(lang === 'tr' ? 'en' : 'tr')}
               className="px-3 py-1.5 rounded-lg text-xs font-extrabold border border-white/10 hover:border-cyan-500/30 text-gray-300 hover:text-white transition-all cursor-pointer font-sans uppercase mr-4 tracking-wider hover:bg-white/5 active:scale-95 duration-200"
@@ -417,7 +424,7 @@ export default function Navbar({ onOpenApplyModal, onNavigate, lang, onLanguageC
           </div>
 
           {/* Mobile Menu Button */}
-          <div className="lg:hidden flex items-center">
+          <div className="xl:hidden flex items-center">
             <button
               onClick={() => setIsOpen(!isOpen)}
               aria-label={isTr ? (isOpen ? 'Menüyü kapat' : 'Menüyü aç') : (isOpen ? 'Close menu' : 'Open menu')}
@@ -432,7 +439,7 @@ export default function Navbar({ onOpenApplyModal, onNavigate, lang, onLanguageC
       </div>
 
       {/* Mobile Drawer */}
-      <div id="mobile-navigation" aria-hidden={!isOpen} inert={!isOpen} className={`lg:hidden fixed inset-0 z-40 transform ${isOpen ? 'translate-x-0' : 'translate-x-full'} transition-transform duration-300 ease-in-out`}>
+      <div id="mobile-navigation" aria-hidden={!isOpen} inert={!isOpen} className={`xl:hidden fixed inset-0 z-40 transform ${isOpen ? 'translate-x-0' : 'translate-x-full'} transition-transform duration-300 ease-in-out`}>
         <div className="absolute inset-0 bg-[#0B0F19]/80 backdrop-blur-md" onClick={() => setIsOpen(false)}></div>
         
         <div className="absolute right-0 top-0 h-full w-80 bg-[#0C1220] border-l border-white/10 p-6 flex flex-col justify-between shadow-2xl">
@@ -475,6 +482,7 @@ export default function Navbar({ onOpenApplyModal, onNavigate, lang, onLanguageC
               {/* Hakkımızda */}
               <div className="space-y-1 pt-2 border-t border-white/5">
                 <div className="text-[10px] font-bold text-pink-400 uppercase tracking-wider px-2">{t.about}</div>
+                <a href={profilePath} onClick={(e) => handleNavClick(e, profilePath)} className="block p-2 rounded-lg text-cyber-cyan hover:bg-white/5 text-sm font-semibold">{t.profile}</a>
                 <a href="/dijital-hezarfen" onClick={(e) => handleNavClick(e, '/dijital-hezarfen')} className="flex items-center gap-3 p-2 rounded-lg text-gray-300 hover:text-white hover:bg-white/5 text-xs font-semibold">{t.vision}</a>
                 <a href="/hakkimizda" onClick={(e) => handleNavClick(e, '/hakkimizda')} className="flex items-center gap-3 p-2 rounded-lg text-gray-300 hover:text-white hover:bg-white/5 text-xs font-semibold">{t.teamDesc}</a>
               </div>

@@ -1,16 +1,20 @@
 import React, { useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { YOUTUBE_CHANNEL_URL, youtubeVideos } from '../data/youtubeVideos';
+import { kaan, kaanProfileRoutes } from '../data/kaanIdentity';
 
-export default function YoutubeShowcaseSection({ lang = 'tr', onNavigate }) {
+export default function YoutubeShowcaseSection({ lang = 'tr', onNavigate, showAllByDefault = false }) {
   const isTr = lang === 'tr';
   const locale = isTr ? 'tr' : 'en';
   const [featuredId, setFeaturedId] = useState(youtubeVideos[0].id);
-  const [showAllVideos, setShowAllVideos] = useState(false);
+  const [showAllVideos, setShowAllVideos] = useState(showAllByDefault);
 
   const featuredVideo = youtubeVideos.find((v) => v.id === featuredId) || youtubeVideos[0];
   const remainingVideos = youtubeVideos.filter((v) => v.id !== featuredVideo.id);
   const secondaryVideos = showAllVideos ? remainingVideos : remainingVideos.slice(0, 3);
+  const creator = (video) => video.author === kaan.name
+    ? <a href={kaanProfileRoutes[locale].path} className="hover:text-cyber-cyan underline-offset-2 hover:underline">{video.author}</a>
+    : video.author;
 
   return (
     <section
@@ -47,7 +51,7 @@ export default function YoutubeShowcaseSection({ lang = 'tr', onNavigate }) {
         </div>
 
         {/* Featured Video Iframe + Context Panel */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div id={`video-${featuredVideo.id}`} className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start scroll-mt-28">
           <div className="lg:col-span-8">
             <div className="aspect-video w-full rounded-2xl overflow-hidden border border-white/15 bg-black">
               <iframe
@@ -70,7 +74,7 @@ export default function YoutubeShowcaseSection({ lang = 'tr', onNavigate }) {
                   {featuredVideo.tag[locale]}
                 </span>
                 <span className="text-gray-600">•</span>
-                <span className="text-gray-400 font-medium">{featuredVideo.author}</span>
+                <span className="text-gray-400 font-medium">{creator(featuredVideo)}</span>
                 {featuredVideo.publishedAt && (
                   <>
                     <span className="text-gray-600">•</span>
@@ -103,8 +107,10 @@ export default function YoutubeShowcaseSection({ lang = 'tr', onNavigate }) {
                 <a
                   href={`/yayinlar/${featuredVideo.relatedSlug}`}
                   onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate?.(`/yayinlar/${featuredVideo.relatedSlug}`);
+                    if (onNavigate && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                      e.preventDefault();
+                      onNavigate(`/yayinlar/${featuredVideo.relatedSlug}`);
+                    }
                   }}
                   className="px-4 py-2 rounded-xl text-xs font-bold bg-[#0F1424] text-gray-200 border border-white/15 hover:border-white/30 hover:text-white transition-colors inline-flex items-center gap-1.5 whitespace-nowrap"
                 >
@@ -122,6 +128,7 @@ export default function YoutubeShowcaseSection({ lang = 'tr', onNavigate }) {
             {secondaryVideos.map((video) => (
               <article
                 key={video.id}
+                id={`video-${video.id}`}
                 className="rounded-2xl bg-[#0F1424]/80 border border-white/10 overflow-hidden flex flex-col justify-between"
               >
                 <div>
@@ -141,9 +148,11 @@ export default function YoutubeShowcaseSection({ lang = 'tr', onNavigate }) {
                       <span className="font-bold text-cyber-cyan uppercase tracking-wider">{video.tag[locale]}</span>
                       <span className="text-gray-500">{video.publishedAt || video.author}</span>
                     </div>
-                    <h4 className="font-sans text-sm font-bold text-white leading-snug">
+                    <h3 className="font-sans text-sm font-bold text-white leading-snug">
                       {video.title[locale]}
-                    </h4>
+                    </h3>
+                    <p className="text-sm text-gray-300">{video.summary[locale]}</p>
+                    <p className="text-xs text-gray-400">{creator(video)}</p>
                   </div>
                 </div>
 
@@ -169,7 +178,7 @@ export default function YoutubeShowcaseSection({ lang = 'tr', onNavigate }) {
             ))}
           </div>
 
-          {remainingVideos.length > 3 && (
+          {!showAllByDefault && remainingVideos.length > 3 && (
             <div className="mt-6 flex justify-end">
               <button
                 type="button"

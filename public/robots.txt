@@ -1,6 +1,6 @@
 # Robots.txt for Dijital Hezarfen
 # Sitenin içerik ve telif politikasıyla uyumlu arama motoru ve AI tarayıcı kuralları.
-# Bütün botlara koşulsuz erişim verilmez; yalnızca arama dizinleme ve kaynak atıflı AI yanıt motorlarına kamuya açık sayfalarda izin tanımlanmıştır.
+# Kamuya açık içerik ve özel yollar için tarayıcı gruplarına göre erişim tercihleri.
 
 # Standart Arama Motorları
 User-agent: Googlebot
@@ -39,43 +39,28 @@ Disallow: /api/
 Disallow: /admin/
 Disallow: /taslak/
 
-# Politikayla Uyumlu AI Arama ve Yanıt Motorları
-User-agent: GPTBot
-Allow: /
-Disallow: /api/
-Disallow: /admin/
-Disallow: /taslak/
-
+# Arama ve yanıt kaynaklarına erişim
 User-agent: OAI-SearchBot
-Allow: /
-Disallow: /api/
-Disallow: /admin/
-Disallow: /taslak/
-
-User-agent: ChatGPT-User
-Allow: /
-Disallow: /api/
-Disallow: /admin/
-Disallow: /taslak/
-
-User-agent: ClaudeBot
-Allow: /
-Disallow: /api/
-Disallow: /admin/
-Disallow: /taslak/
-
+User-agent: Claude-SearchBot
 User-agent: PerplexityBot
 Allow: /
 Disallow: /api/
 Disallow: /admin/
 Disallow: /taslak/
 
-User-agent: Google-Extended
+# Kullanıcı isteğiyle getirilen sayfalar
+User-agent: ChatGPT-User
+User-agent: Claude-User
+User-agent: Perplexity-User
 Allow: /
 Disallow: /api/
 Disallow: /admin/
 Disallow: /taslak/
 
+# Mevcut model geliştirme tercihleri
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
 User-agent: Applebot-Extended
 Allow: /
 Disallow: /api/

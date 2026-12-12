@@ -1,21 +1,18 @@
 import { authors, authorText } from './authors.js';
+import { SITE_ORIGIN } from './site.js';
+import { kaan, kaanProfileRoutes, kaanProfileUrl, kaanSameAs } from './kaanIdentity.js';
+import { geoGuideRoute } from './geoGuide.js';
 
-export const SITE_ORIGIN = 'https://www.dijitalhezarfen.com';
-export const SITE_NAME = 'Dijital Hezarfen';
+export { SITE_ORIGIN, SITE_NAME } from './site.js';
 export const DEFAULT_OG_IMAGE = `${SITE_ORIGIN}/images/enron-karin-nakdin-ve-guvenin-denetimi.png`;
-export const YOUTUBE_CHANNEL = 'https://www.youtube.com/channel/UC0xVK9RzlDyFcVMm_iGiARA';
-
-export const ORGANIZATION_SAME_AS = [
-  YOUTUBE_CHANNEL
-];
 
 export const PERSON_ENTITIES = {
-  'Kaan Karakaş': {
-    name: 'Kaan Karakaş',
-    jobTitle: 'Kurucu & Teknoloji Girişimcisi',
-    bio: 'Dijital Hezarfen ekosisteminin kurucusu. Yapay zekâ destekli ürün geliştirme, büyüme stratejisi (RevOps), girişimcilik ve teknoloji ekonomisi alanlarında yayınlar hazırlamakta ve kuruculara mentorluk yapmaktadır.',
-    url: `${SITE_ORIGIN}/yazarlar/kaan-karakas`,
-    sameAs: [YOUTUBE_CHANNEL]
+  [kaan.name]: {
+    name: kaan.name,
+    jobTitle: kaan.role.tr,
+    bio: kaanProfileRoutes.tr.description,
+    url: kaanProfileUrl,
+    sameAs: kaanSameAs
   },
   'Haydar Karakaş': {
     name: 'Haydar Karakaş',
@@ -29,6 +26,7 @@ export const PERSON_ENTITIES = {
 export const CORE_SEO_ROUTES = [
   {
     path: '/yazarlar',
+    lastmod: '2026-12-12',
     priority: '0.8',
     changefreq: 'weekly',
     title: 'Yazarlar | Dijital Hezarfen',
@@ -36,7 +34,9 @@ export const CORE_SEO_ROUTES = [
     h1: 'Yazarlar',
     lead: 'Dijital Hezarfen’de yazan isimleri tanıyın, yazılarını keşfedin.'
   },
-  ...authors.map((author) => ({
+  ...Object.values(kaanProfileRoutes).map((route) => ({ ...route, priority: '0.9', changefreq: 'monthly', lastmod: '2026-12-12' })),
+  { ...geoGuideRoute, priority: '0.7', changefreq: 'monthly', lastmod: '2026-12-12' },
+  ...authors.filter((author) => author.slug !== kaan.slug).map((author) => ({
     path: author.path,
     priority: '0.7',
     changefreq: 'weekly',
@@ -47,11 +47,12 @@ export const CORE_SEO_ROUTES = [
   })),
   {
     path: '/',
+    lastmod: '2026-12-12',
     priority: '1.0',
     changefreq: 'daily',
     title: 'Dijital Hezarfen | Teknoloji, Finans & Girişimcilik',
     description:
-      'Kaan Karakaş ve Haydar Karakaş imzalı derinlemesine teknoloji, finans ve girişimcilik analizleri; Akademi, Uygulama ve Büyüme & Yatırım ekosistemi.',
+      'Kaan Karakaş’ın kişisel yayın kimliği Dijital Hezarfen. Biyografi, girişimcilik ve şirket analizleri, teknoloji ve finans yazıları, YouTube yayınları.',
     h1: 'Dijital Hezarfen: Teknoloji, Finans ve Girişimcilik Yayınları',
     lead:
       'Girişimcileri yetiştiren, fikirleri çalışan ürünlere dönüştüren ve şirketleri sürdürülebilir büyümeye taşıyan akademi, uygulama ve medya ekosistemi.',
@@ -75,14 +76,15 @@ export const CORE_SEO_ROUTES = [
   },
   {
     path: '/dijital-hezarfen',
+    lastmod: '2026-12-12',
     priority: '0.85',
     changefreq: 'weekly',
-    title: 'Dijital Hezarfen Nedir? Vizyon ve Ekosistem Modeli',
+    title: 'Dijital Hezarfen Nedir? | Kaan Karakaş’ın Yayın Kimliği',
     description:
-      'Bilgiyi girişime, girişimi sürdürülebilir büyümeye dönüştüren bütünleşik akademi, yazılım & AI MVP uygulama ve yatırım hazırlık ekosistemi.',
-    h1: 'Bilgiyi girişime, girişimi küresel büyümeye dönüştüren ekosistem',
+      'Dijital Hezarfen, Kaan Karakaş’ın kişisel mahlası ve girişimcilik, teknoloji, büyüme ve işletme üzerine yayın kimliğidir.',
+    h1: 'Dijital Hezarfen nedir?',
     lead:
-      'Eğitim, teknoloji geliştirme, pazarlama, satış, finans ve yönetim disiplinlerini tek bir girişimcilik çatısında birleştiriyoruz.'
+      'Dijital Hezarfen, Kaan Karakaş’ın kişisel mahlası ve girişimcilik, teknoloji ve işletme üzerine yayınlarının adıdır.'
   },
   {
     path: '/hakkimizda',
@@ -347,6 +349,7 @@ export const CORE_SEO_ROUTES = [
   },
   {
     path: '/medya',
+    lastmod: '2026-12-12',
     priority: '0.85',
     changefreq: 'weekly',
     title: 'Medya & Video Yayınları | Dijital Hezarfen YouTube ve Podcast',
@@ -401,6 +404,7 @@ export function getRouteSeoMeta(pathname) {
   const aliasMap = {
     '/etkinlikler': '/yayinlar',
     '/icerikler': '/yayinlar',
+    '/ben-kimim': kaanProfileRoutes.tr.path,
     '/acik-kaynak-araclar': '/acik-kaynak-kutuphanesi'
   };
   const target = aliasMap[clean] || clean;

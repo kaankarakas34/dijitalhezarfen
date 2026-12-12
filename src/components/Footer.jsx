@@ -1,6 +1,8 @@
 import React from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import logoBlue from '../../logo/Dijital Hezarfen (9).png';
+import { kaan, kaanProfileRoutes } from '../data/kaanIdentity';
+import { geoGuideRoute } from '../data/geoGuide';
 
 const Github = (props) => (
   <svg className={props.className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -67,10 +69,12 @@ export default function Footer({ onNavigate, lang }) {
       { name: isTr ? 'YouTube & Podcast' : 'YouTube & Podcast', path: '/medya' },
       { name: isTr ? 'Yayınlarımız' : 'Publications', path: '/yayinlar' },
       { name: isTr ? 'Yazarlar' : 'Authors', path: '/yazarlar' },
+      { name: isTr ? 'Türkçe GEO rehberi' : 'GEO guide in Turkish', path: geoGuideRoute.path },
       { name: isTr ? 'Makaleler & Rehberler' : 'Articles & Guides', path: '/yayinlar' },
       { name: isTr ? 'Sık Sorulan Sorular' : 'FAQ', path: '/sik-sorulan-sorular' }
     ],
     [t.colCorporate]: [
+      { name: kaan.name, path: kaanProfileRoutes[isTr ? 'tr' : 'en'].path },
       { name: isTr ? 'Hakkımızda' : 'About Us', path: '/hakkimizda' },
       { name: isTr ? 'Kurumsal Çözümler' : 'Corporate Solutions', path: '/kurumsal' },
       { name: isTr ? 'İletişim & Konum' : 'Contact & Location', path: '/iletisim' }

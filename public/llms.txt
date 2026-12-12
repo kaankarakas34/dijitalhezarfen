@@ -1,8 +1,14 @@
 # Dijital Hezarfen
 
-> Dijital Hezarfen; girişimcileri yetiştiren Akademi (Girişimcilik Tüneli ve modüler eğitimler), fikirleri çalışan ürünlere dönüştüren Uygulama (yazılım, AI MVP, growth, satış, CRM, finans) ve Büyüme & Yatırım süreçlerini tek çatı altında birleştiren, aynı zamanda Kaan Karakaş ve Haydar Karakaş imzalı derinlemesine teknoloji ve finans yayınları üreten bir girişimcilik ekosistemidir.
+> Dijital Hezarfen, Kaan Karakaş’ın kişisel mahlası ve yayın kimliğidir. Sitede Karakaş’ın biyografisi, şirket analizleri, YouTube yayınları ve farklı yazarların teknoloji, finans ve girişimcilik yazıları bulunur. Akademi, Uygulama ve Büyüme & Yatırım sayfaları programları ve hizmetleri tanıtır.
 
 Öne çıkan yayınlar, YouTube video analizleri ve program detayları `https://www.dijitalhezarfen.com` üzerinde sunulur. Türkçe ve İngilizce desteklidir; birincil yayın dili Türkçedir.
+
+## Kaan Karakaş
+
+- [Kaan Karakaş Kimdir?](https://www.dijitalhezarfen.com/yazarlar/kaan-karakas): Kaan Karakaş; Overseas Marketing ve Phronarch kurucusu, Event4Network kurucu ortağı, girişim mentorü, Growth Systems Architect ve Dijital Hezarfen mahlasının sahibidir.
+- [Kaan Karakas — English profile](https://www.dijitalhezarfen.com/en/kaan-karakas): Kaan Karakas is an entrepreneur, growth and business systems architect, health tourism marketing specialist, startup mentor, writer and creator of Dijital Hezarfen.
+- [Türkçe GEO rehberi](https://www.dijitalhezarfen.com/rehberler/geo): Yapılandırılmış veri, tarayıcı erişimi ve doğrulama.
 
 ## Ekosistem ve Programlar
 

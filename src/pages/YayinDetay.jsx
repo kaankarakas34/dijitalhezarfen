@@ -16,6 +16,8 @@ import {
 import { articleCategories, articles, getArticleBySlug, localizedArticle } from '../data/articles';
 import { getAuthorByName, navigateAuthorLink } from '../data/authors';
 import { AuthorAvatar } from '../components/AuthorCard';
+import { articleAbout, articleAuthor, articleSchemaType, formatPublicationDate } from '../data/publicationSchema';
+import { editorialTeam } from '../data/site';
 
 const siteName = 'Dijital Hezarfen';
 const siteBaseUrl = 'https://www.dijitalhezarfen.com';
@@ -71,6 +73,13 @@ function slugify(text) {
 }
 
 function setJsonLd(article, categoryLabel, url, imageUrl) {
+  const canonical = `${siteBaseUrl}${article.path}`;
+  const staticSchema = document.head.querySelector('#page-json-ld');
+  if (staticSchema) {
+    const graph = JSON.parse(staticSchema.textContent)['@graph'];
+    if (graph?.[0]?.['@id'] === `${canonical}#article`) return;
+    staticSchema.remove();
+  }
   let element = document.head.querySelector('#article-json-ld');
   if (!element) {
     element = document.createElement('script');
@@ -79,8 +88,8 @@ function setJsonLd(article, categoryLabel, url, imageUrl) {
     document.head.appendChild(element);
   }
 
-  const articleCanonical = `${siteBaseUrl}${article.path}`;
-  const schemaType = article.schemaType || (article.category === 'haber' ? 'NewsArticle' : (article.category === 'rapor' ? 'TechArticle' : 'Article'));
+  const articleCanonical = canonical;
+  const schemaType = articleSchemaType(article);
 
   const graph = [
     {
@@ -94,39 +103,16 @@ function setJsonLd(article, categoryLabel, url, imageUrl) {
       name: article.title,
       description: article.desc,
       image: [imageUrl],
-      author: article.author === 'Dijital Hezarfen'
-        ? {
-            '@type': 'Organization',
-            name: siteName,
-            url: siteBaseUrl
-          }
-        : {
-            '@type': 'Person',
-            name: article.author,
-            ...(getAuthorByName(article.author)?.image ? { image: `${siteBaseUrl}${getAuthorByName(article.author).image}` } : {}),
-            jobTitle: article.authorRole || (article.author === 'Haydar Karakaş' ? 'Finansal & Mali Denetçi' : 'Kurucu & Teknoloji Girişimcisi'),
-            url: `${siteBaseUrl}${getAuthorByName(article.author)?.path || '/dijital-hezarfen'}`,
-            sameAs: article.author === 'Kaan Karakaş' ? ['https://www.youtube.com/channel/UC0xVK9RzlDyFcVMm_iGiARA'] : undefined
-          },
-      publisher: {
-        '@type': 'Organization',
-        name: siteName,
-        url: siteBaseUrl,
-        sameAs: ['https://www.youtube.com/channel/UC0xVK9RzlDyFcVMm_iGiARA'],
-        logo: {
-          '@type': 'ImageObject',
-          url: `${siteBaseUrl}/favicon.svg`,
-          width: 60,
-          height: 60
-        }
-      },
+      author: articleAuthor(article.author),
+      publisher: editorialTeam,
       mainEntityOfPage: {
         '@type': 'WebPage',
         '@id': articleCanonical
       },
       datePublished: article.publishedAt,
-      dateModified: article.modifiedAt || article.publishedAt,
+      dateModified: article.modifiedAt,
       articleSection: categoryLabel || 'Analiz',
+      about: articleAbout(article.slug, article.topic),
       keywords: article.keywords?.join(', '),
       inLanguage: 'tr-TR',
       citation: article.sources?.map((source) => source.url)
@@ -828,7 +814,11 @@ export default function YayinDetay({ slug, lang, onNavigate }) {
     setMetaAttribute('meta[property="article:author"]', { property: 'article:author', content: articleMeta.author });
     setMetaAttribute('meta[property="article:section"]', { property: 'article:section', content: categoryLabel });
     setMetaAttribute('meta[property="article:published_time"]', { property: 'article:published_time', content: articleMeta.publishedAt });
-    setMetaAttribute('meta[property="article:modified_time"]', { property: 'article:modified_time', content: articleMeta.modifiedAt || articleMeta.publishedAt });
+    if (articleMeta.modifiedAt) {
+      setMetaAttribute('meta[property="article:modified_time"]', { property: 'article:modified_time', content: articleMeta.modifiedAt });
+    } else {
+      document.head.querySelector('meta[property="article:modified_time"]')?.remove();
+    }
 
     setMetaAttribute('meta[name="twitter:card"]', { name: 'twitter:card', content: 'summary_large_image' });
     setMetaAttribute('meta[name="twitter:title"]', { name: 'twitter:title', content: seoTitle });
@@ -836,7 +826,8 @@ export default function YayinDetay({ slug, lang, onNavigate }) {
     setMetaAttribute('meta[name="twitter:image"]', { name: 'twitter:image', content: imageUrl });
     setMetaAttribute('meta[name="twitter:image:alt"]', { name: 'twitter:image:alt', content: articleMeta.imageAlt || articleMeta.title });
 
-    setJsonLd(articleMeta, categoryLabel, canonicalUrl, imageUrl);
+    const publishedArticle = getArticleBySlug(articleMeta.slug);
+    setJsonLd(localizedArticle(publishedArticle, 'tr'), categoryLabel, canonicalUrl, imageUrl);
   }, [articleMeta, categoryLabel]);
 
   useEffect(() => {
@@ -952,6 +943,9 @@ export default function YayinDetay({ slug, lang, onNavigate }) {
               <span className="inline-flex items-center gap-1.5">
                 <Calendar className="w-3.5 h-3.5 text-gray-500" />
                 <time dateTime={articleMeta.publishedAt}>Yayın: {articleMeta.date}</time>
+                {articleMeta.modifiedAt && articleMeta.modifiedAt !== articleMeta.publishedAt && (
+                  <time dateTime={articleMeta.modifiedAt}> · Güncelleme {formatPublicationDate(articleMeta.modifiedAt)}</time>
+                )}
               </span>
               {articleMeta.eventDate ? (
                 <span className="inline-flex items-center gap-1.5 text-gray-400">

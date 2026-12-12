@@ -1,6 +1,13 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/ben-kimim",
+      "destination": "/yazarlar/kaan-karakas",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/otomasyon",
@@ -25,6 +32,18 @@
     {
       "source": "/yazarlar/:slug",
       "destination": "/yazarlar/:slug/index.html"
+    },
+    {
+      "source": "/en/kaan-karakas",
+      "destination": "/en/kaan-karakas/index.html"
+    },
+    {
+      "source": "/rehberler/geo",
+      "destination": "/rehberler/geo/index.html"
+    },
+    {
+      "source": "/medya",
+      "destination": "/medya/index.html"
     },
     {
       "source": "/:path((?!otomasyon|assets|articles|images|yayinlar|favicon\\.svg|icons\\.svg|robots\\.txt|sitemap\\.xml|llms\\.txt|llms-full\\.txt).*)",

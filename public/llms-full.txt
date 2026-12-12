@@ -1,8 +1,7 @@
 # Dijital Hezarfen — Genişletilmiş İçerik ve Bilgi İndeksi (llms-full.txt)
 
 > Kaynak: https://www.dijitalhezarfen.com/
-> Güncelleme Tarihi: 2026-11-23
-> Yazarlar: Kaan Karakaş (Kurucu & Teknoloji Girişimcisi), Haydar Karakaş (Finansal & Mali Denetçi), Dijital Hezarfen Editör Ekibi
+> Yazarlar: Kaan Karakaş (Büyüme ve İşletme Sistemleri Mimarı), Haydar Karakaş (Finansal & Mali Denetçi), Dijital Hezarfen Editör Ekibi
 
 ## 1. Kurumsal Kimlik ve Çekirdek Sayfalar
 
@@ -10,9 +9,17 @@
 - URL: https://www.dijitalhezarfen.com/yazarlar
 - Özet: Dijital Hezarfen yazarları Kaan Karakaş, Haydar Karakaş, Deniz Tören ve Yeşim Şahin Yaman ile tanışın; profillerini ve yazılarını keşfedin.
 
-### Kaan Karakaş
+### Kaan Karakaş Kimdir?
 - URL: https://www.dijitalhezarfen.com/yazarlar/kaan-karakas
-- Özet: Kaan Karakaş — Dijital Hezarfen yazar profili ve yayımlanan yazıları.
+- Özet: Kaan Karakaş; Overseas Marketing ve Phronarch kurucusu, Event4Network kurucu ortağı, girişim mentorü, Growth Systems Architect ve Dijital Hezarfen mahlasının sahibidir.
+
+### Who is Kaan Karakaş?
+- URL: https://www.dijitalhezarfen.com/en/kaan-karakas
+- Özet: Kaan Karakas is an entrepreneur, growth and business systems architect, health tourism marketing specialist, startup mentor, writer and creator of Dijital Hezarfen.
+
+### Türkçe GEO rehberi
+- URL: https://www.dijitalhezarfen.com/rehberler/geo
+- Özet: Google ve ChatGPT araması için erişilebilir HTML, kişi ve makale şeması, robots.txt ve yapılandırılmış veri doğrulamasını uygulamayı öğrenin.
 
 ### Haydar Karakaş
 - URL: https://www.dijitalhezarfen.com/yazarlar/haydar-karakas
@@ -28,15 +35,15 @@
 
 ### Dijital Hezarfen: Teknoloji, Finans ve Girişimcilik Yayınları
 - URL: https://www.dijitalhezarfen.com/
-- Özet: Kaan Karakaş ve Haydar Karakaş imzalı derinlemesine teknoloji, finans ve girişimcilik analizleri; Akademi, Uygulama ve Büyüme & Yatırım ekosistemi.
+- Özet: Kaan Karakaş’ın kişisel yayın kimliği Dijital Hezarfen. Biyografi, girişimcilik ve şirket analizleri, teknoloji ve finans yazıları, YouTube yayınları.
 
 ### Dijital Hezarfen Yayınları: Analizler, Rehberler ve Teknoloji Gündemi
 - URL: https://www.dijitalhezarfen.com/yayinlar
 - Özet: Yapay zekâ, finansal denetim, yazılım, growth stratejisi ve girişimcilik ekonomisi üzerine özgün dosya analizleri, haberler ve uygulama rehberleri.
 
-### Bilgiyi girişime, girişimi küresel büyümeye dönüştüren ekosistem
+### Dijital Hezarfen nedir?
 - URL: https://www.dijitalhezarfen.com/dijital-hezarfen
-- Özet: Bilgiyi girişime, girişimi sürdürülebilir büyümeye dönüştüren bütünleşik akademi, yazılım & AI MVP uygulama ve yatırım hazırlık ekosistemi.
+- Özet: Dijital Hezarfen, Kaan Karakaş’ın kişisel mahlası ve girişimcilik, teknoloji, büyüme ve işletme üzerine yayın kimliğidir.
 
 ### Farklı disiplinleri aynı büyüme hedefinde birleştiriyoruz
 - URL: https://www.dijitalhezarfen.com/hakkimizda

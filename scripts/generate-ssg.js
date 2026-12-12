@@ -1,6 +1,13 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { createServer } from 'vite';
+import { kaan, kaanAuthor, getKaanProfileRoute, kaanProfileRoutes } from '../src/data/kaanIdentity.js';
+import { geoGuideRoute } from '../src/data/geoGuide.js';
+import { editorialTeam, WEBSITE_ID } from '../src/data/site.js';
+import { articleAbout, articleAuthor, articleSchemaType, formatPublicationDate } from '../src/data/publicationSchema.js';
 
 const projectRoot = process.cwd();
 const publicDir = path.join(projectRoot, 'public');
@@ -24,12 +31,9 @@ const {
   SITE_ORIGIN,
   SITE_NAME,
   DEFAULT_OG_IMAGE,
-  ORGANIZATION_SAME_AS,
   PERSON_ENTITIES,
   CORE_SEO_ROUTES
 } = await importData('src/data/seoRoutes.js');
-
-const TODAY_ISO = new Date().toISOString().slice(0, 10);
 
 function slugify(text) {
   return text
@@ -103,6 +107,8 @@ function buildTrustNavFooterHtml() {
           ${linkItem('/', 'Ana Sayfa')}
           ${linkItem('/yayinlar', 'Tüm Yayınlar')}
           ${linkItem('/yazarlar', 'Yazarlar')}
+          ${linkItem(kaanProfileRoutes.tr.path, 'Ben Kimim? Kaan Karakaş')}
+          ${linkItem(geoGuideRoute.path, 'Türkçe GEO Rehberi')}
           ${linkItem('/dijital-hezarfen', 'Dijital Hezarfen Nedir?')}
           ${linkItem('/hakkimizda', 'Hakkımızda')}
           ${linkItem('/medya', 'Medya &amp; YouTube')}
@@ -150,52 +156,8 @@ function buildTrustNavFooterHtml() {
   `;
 }
 
-function buildOrganizationSchema() {
-  return {
-    '@type': 'Organization',
-    '@id': `${SITE_ORIGIN}/#organization`,
-    name: SITE_NAME,
-    url: `${SITE_ORIGIN}/`,
-    logo: {
-      '@type': 'ImageObject',
-      url: `${SITE_ORIGIN}/favicon.svg`,
-      width: 60,
-      height: 60
-    },
-    description:
-      'Dijital Hezarfen; girişimcileri yetiştiren, fikirleri çalışan ürünlere dönüştüren ve şirketleri sürdürülebilir büyümeye taşıyan akademi, uygulama ve medya ekosistemidir.',
-    sameAs: ORGANIZATION_SAME_AS,
-    founder: [
-      { '@type': 'Person', '@id': `${SITE_ORIGIN}/#person-kaan-karakas`, name: 'Kaan Karakaş' }
-    ]
-  };
-}
-
 function buildPersonSchemas() {
-  return Object.values(PERSON_ENTITIES).map((person) => ({
-    '@type': 'Person',
-    '@id': `${SITE_ORIGIN}/#person-${slugify(person.name)}`,
-    name: person.name,
-    jobTitle: person.jobTitle,
-    description: person.bio,
-    url: person.url,
-    worksFor: { '@id': `${SITE_ORIGIN}/#organization` },
-    ...(person.sameAs?.length ? { sameAs: person.sameAs } : {})
-  }));
-}
-
-function buildVideoSchemas() {
-  return youtubeVideos.map((v) => ({
-    '@type': 'VideoObject',
-    '@id': `${SITE_ORIGIN}/medya#video-${v.id}`,
-    name: v.title.tr,
-    description: v.summary.tr,
-    thumbnailUrl: `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`,
-    embedUrl: `https://www.youtube-nocookie.com/embed/${v.id}`,
-    contentUrl: `https://www.youtube.com/watch?v=${v.id}`,
-    author: { '@type': 'Person', name: v.author },
-    publisher: { '@id': `${SITE_ORIGIN}/#organization` }
-  }));
+  return Object.values(PERSON_ENTITIES).map((person) => articleAuthor(person.name));
 }
 
 function injectHeadAndRoot(baseHtml, {
@@ -205,14 +167,18 @@ function injectHeadAndRoot(baseHtml, {
   ogType = 'website',
   ogImage = DEFAULT_OG_IMAGE,
   ogImageAlt = SITE_NAME,
+  ogImageSize,
+  lang = 'tr',
+  locale = 'tr_TR',
   extraMeta = '',
   jsonLd,
   semanticBodyHtml
 }) {
   const isGeneratedOg = ogImage.includes('/images/og/');
-  const ogWidth = isGeneratedOg ? 1200 : 1600;
-  const ogHeight = isGeneratedOg ? 675 : 900;
+  const ogWidth = ogImageSize?.width || (isGeneratedOg ? 1200 : 1600);
+  const ogHeight = ogImageSize?.height || (isGeneratedOg ? 675 : 900);
   let html = baseHtml;
+  html = html.replace(/<html lang="[^"]+">/i, `<html lang="${lang}">`);
 
   html = html.replace(/<title>.*?<\/title>/is, `<title>${escapeHtml(title)}</title>`);
   html = html.replace(/<meta\s+name="description"\s+content="[^"]*"\s*\/?>/i, `<meta name="description" content="${escapeHtml(description)}" />`);
@@ -236,7 +202,7 @@ function injectHeadAndRoot(baseHtml, {
     <!-- Open Graph -->
     <meta property="og:site_name" content="${SITE_NAME}" />
     <meta property="og:type" content="${ogType}" />
-    <meta property="og:locale" content="tr_TR" />
+    <meta property="og:locale" content="${locale}" />
     <meta property="og:title" content="${escapeHtml(title)}" />
     <meta property="og:description" content="${escapeHtml(description)}" />
     <meta property="og:url" content="${escapeHtml(canonicalUrl)}" />
@@ -252,14 +218,13 @@ function injectHeadAndRoot(baseHtml, {
     <meta name="twitter:image" content="${escapeHtml(ogImage)}" />
     <meta name="twitter:image:alt" content="${escapeHtml(ogImageAlt)}" />
 
-    <!-- Schema.org JSON-LD -->
-    <script type="application/ld+json" id="page-json-ld">
-${JSON.stringify(jsonLd, null, 2)}
-    </script>
+    ${jsonLd ? `<script type="application/ld+json" id="page-json-ld">
+${JSON.stringify(jsonLd, null, 2).replaceAll('<', '\\u003c')}
+    </script>` : ''}
   `;
 
-  html = html.replace('</head>', `${headInject}\n  </head>`);
-  html = html.replace('<div id="root"></div>', `<div id="root">${semanticBodyHtml}</div>`);
+  html = html.replace('</head>', () => `${headInject}\n  </head>`);
+  html = html.replace('<div id="root"></div>', () => `<div id="root">${semanticBodyHtml}</div>`);
   return html;
 }
 
@@ -405,7 +370,7 @@ for (const art of articles) {
   const categoryLabel = articleCategories.find((c) => c.id === art.category)?.label.tr || 'Haberler';
   const topicLabel = art.topic?.tr || '';
   const leadText = art.lead?.tr || art.desc.tr;
-  const schemaType = art.schemaType || (art.category === 'haber' ? 'NewsArticle' : (art.category === 'rapor' ? 'TechArticle' : 'Article'));
+  const schemaType = articleSchemaType(art);
   const authorEntity = PERSON_ENTITIES[art.author];
   const authorProfile = getAuthorByName(art.author);
   const resolvedAuthorBio = authorText(authorProfile?.summary) || art.authorBio || authorEntity?.bio || '';
@@ -422,22 +387,13 @@ for (const art of articles) {
         name: art.title.tr,
         description: art.desc.tr,
         image: [ogImageUrl],
-        author: art.author === SITE_NAME
-          ? { '@type': 'Organization', '@id': `${SITE_ORIGIN}/#organization`, name: SITE_NAME, url: `${SITE_ORIGIN}/` }
-          : {
-              '@type': 'Person',
-              '@id': `${SITE_ORIGIN}/#person-${slugify(art.author)}`,
-              name: art.author,
-              ...(authorProfile?.image ? { image: `${SITE_ORIGIN}${authorProfile.image}` } : {}),
-              jobTitle: resolvedAuthorRole,
-              url: `${SITE_ORIGIN}${getAuthorByName(art.author)?.path || '/dijital-hezarfen'}`,
-              ...(authorEntity?.sameAs?.length ? { sameAs: authorEntity.sameAs } : {})
-            },
-        publisher: buildOrganizationSchema(),
+        author: articleAuthor(art.author),
+        publisher: editorialTeam,
         mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl },
         datePublished: art.publishedAt,
-        dateModified: art.modifiedAt || art.publishedAt,
+        dateModified: art.modifiedAt,
         articleSection: categoryLabel,
+        about: articleAbout(art.slug, topicLabel),
         keywords: art.keywords?.join(', '),
         inLanguage: 'tr-TR',
         citation: art.sources?.map((s) => s.url)
@@ -503,6 +459,7 @@ for (const art of articles) {
           ${topicLabel ? `<span>•</span><span>${escapeHtml(topicLabel)}</span>` : ''}
           <span>•</span>
           <span>Yayın: <time dateTime="${art.publishedAt}">${escapeHtml(art.date.tr)}</time></span>
+          ${art.modifiedAt && art.modifiedAt !== art.publishedAt ? `<span>Güncelleme <time dateTime="${art.modifiedAt}">${escapeHtml(formatPublicationDate(art.modifiedAt))}</time></span>` : ''}
           <span>•</span>
           <span>${escapeHtml(art.readTime.tr)}</span>
           <span>•</span>
@@ -562,7 +519,7 @@ for (const art of articles) {
     <meta name="author" content="${escapeHtml(art.author)}" />
     <meta name="keywords" content="${escapeHtml(art.keywords?.join(', ') || '')}" />
     <meta property="article:published_time" content="${art.publishedAt}" />
-    <meta property="article:modified_time" content="${art.modifiedAt || art.publishedAt}" />
+    ${art.modifiedAt ? `<meta property="article:modified_time" content="${art.modifiedAt}" />` : ''}
     <meta property="article:author" content="${escapeHtml(art.author)}" />
     <meta property="article:section" content="${escapeHtml(categoryLabel)}" />
   `;
@@ -602,15 +559,16 @@ const homeRoute = CORE_SEO_ROUTES.find((r) => r.path === '/');
 const homeJsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
-    buildOrganizationSchema(),
+    editorialTeam,
     {
       '@type': 'WebSite',
-      '@id': `${SITE_ORIGIN}/#website`,
+      '@id': WEBSITE_ID,
       url: `${SITE_ORIGIN}/`,
       name: SITE_NAME,
       description: homeRoute.description,
       inLanguage: 'tr-TR',
       publisher: { '@id': `${SITE_ORIGIN}/#organization` },
+      about: kaanAuthor(),
       potentialAction: {
         '@type': 'SearchAction',
         target: `${SITE_ORIGIN}/yayinlar?q={search_term_string}`,
@@ -628,8 +586,7 @@ const homeJsonLd = {
         url: `${SITE_ORIGIN}/yayinlar/${a.slug}`,
         name: a.title.tr
       }))
-    },
-    ...buildVideoSchemas()
+    }
   ]
 };
 
@@ -641,6 +598,7 @@ const homeSemanticHtml = `
         <a href="/">Dijital Hezarfen</a>
         <a href="/yayinlar">Yayınlarımız</a>
         <a href="/yazarlar">Yazarlar</a>
+        <a href="${kaanProfileRoutes.tr.path}">Ben Kimim?</a>
         <a href="/akademi">Akademi</a>
         <a href="/uygulama">Uygulama</a>
         <a href="/buyume-yatirim">Büyüme &amp; Yatırım</a>
@@ -656,6 +614,10 @@ const homeSemanticHtml = `
         ${leadStory ? `<p>Yazar: <strong>${escapeHtml(leadStory.author)}</strong> — <a href="/yayinlar/${leadStory.slug}">Dosyayı Oku</a></p>` : ''}
       </section>
 
+      <section aria-labelledby="homepage-kaan">
+        <h2 id="homepage-kaan"><a href="${kaanProfileRoutes.tr.path}">Kaan Karakaş kimdir?</a></h2>
+        <p>${escapeHtml(kaanProfileRoutes.tr.description)}</p>
+      </section>
       <section aria-label="Yazarlardan Öne Çıkan İncelemeler">
         <h2>Öne Çıkan Yazar Yayınları (Kaan Karakaş &amp; Haydar Karakaş)</h2>
         <ul>
@@ -731,12 +693,30 @@ const flatFaqItems = faqCategories.flatMap((cat) =>
 );
 
 let coreRouteCount = 1; // already counted '/'
+const vite = await createServer({
+  server: { middlewareMode: true, ws: false, watch: null },
+  appType: 'custom'
+});
+let sharedPages;
+try {
+  const { default: KaanProfile } = await vite.ssrLoadModule('/src/pages/KaanProfile.jsx');
+  const { default: GeoGuide } = await vite.ssrLoadModule('/src/pages/GeoGuide.jsx');
+  const { default: Medya } = await vite.ssrLoadModule('/src/pages/Medya.jsx');
+  sharedPages = new Map([
+    ...Object.values(kaanProfileRoutes).map((route) => [route.path, renderToStaticMarkup(createElement(KaanProfile, { route }))]),
+    [geoGuideRoute.path, renderToStaticMarkup(createElement(GeoGuide))],
+    ['/medya', renderToStaticMarkup(createElement(Medya, { lang: 'tr' }))]
+  ]);
+} finally {
+  await vite.close();
+}
+
 for (const route of CORE_SEO_ROUTES) {
   if (route.path === '/') continue;
 
   const routeUrl = `${SITE_ORIGIN}${route.path}`;
   const graph = [
-    buildOrganizationSchema(),
+    editorialTeam,
     {
       '@type': 'WebPage',
       '@id': `${routeUrl}#webpage`,
@@ -744,7 +724,7 @@ for (const route of CORE_SEO_ROUTES) {
       name: route.title,
       description: route.description,
       inLanguage: 'tr-TR',
-      isPartOf: { '@id': `${SITE_ORIGIN}/#organization` }
+      isPartOf: { '@id': WEBSITE_ID }
     },
     {
       '@type': 'BreadcrumbList',
@@ -758,7 +738,11 @@ for (const route of CORE_SEO_ROUTES) {
 
   let extraSectionHtml = '';
 
-  if (route.path === '/yazarlar') {
+  const profile = getKaanProfileRoute(route.path);
+  if (profile) {
+    // The React profile emits the same complete graph in static and client renders.
+    graph.length = 0;
+  } else if (route.path === '/yazarlar') {
     graph[1]['@type'] = 'CollectionPage';
     graph.push({
       '@type': 'ItemList',
@@ -812,22 +796,6 @@ for (const route of CORE_SEO_ROUTES) {
         </ul>
       </section>
     `;
-  } else if (route.path === '/medya') {
-    graph.push(...buildVideoSchemas());
-    extraSectionHtml = `
-      <section>
-        <h2>Dijital Hezarfen YouTube Videoları</h2>
-        <ul>
-          ${youtubeVideos.map((v) => `
-            <li>
-              <h3>${escapeHtml(v.title.tr)}</h3>
-              <p>${escapeHtml(v.summary.tr)}</p>
-              <a href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noreferrer noopener">YouTube’da İzle</a>
-            </li>
-          `).join('')}
-        </ul>
-      </section>
-    `;
   } else if (route.path === '/sik-sorulan-sorular') {
     const topFaqs = flatFaqItems.slice(0, 35);
     graph.push({
@@ -860,7 +828,7 @@ for (const route of CORE_SEO_ROUTES) {
         <h2>Yazarlar ve Ekosistem Liderleri</h2>
         ${Object.values(PERSON_ENTITIES).map((p) => `
           <article>
-            <h3>${escapeHtml(p.name)} — ${escapeHtml(p.jobTitle)}</h3>
+            <h3><a href="${p.url}">${escapeHtml(p.name)}</a> — ${escapeHtml(p.jobTitle)}</h3>
             <p>${escapeHtml(p.bio)}</p>
           </article>
         `).join('')}
@@ -868,7 +836,9 @@ for (const route of CORE_SEO_ROUTES) {
     `;
   }
 
-  const routeSemanticHtml = `
+  const routeSemanticHtml = sharedPages.has(route.path)
+    ? `<main id="main-content">${sharedPages.get(route.path)}</main>`
+    : `
     <div class="min-h-screen bg-[#000000] text-gray-100">
       <main class="max-w-5xl mx-auto px-4 pt-28 pb-16 space-y-8">
         <nav aria-label="Ekmek kırıntısı" class="text-xs text-gray-400">
@@ -886,10 +856,16 @@ for (const route of CORE_SEO_ROUTES) {
     title: route.title,
     description: route.description,
     canonicalUrl: routeUrl,
-    ogType: 'website',
-    ogImage: DEFAULT_OG_IMAGE,
-    ogImageAlt: route.title,
-    jsonLd: { '@context': 'https://schema.org', '@graph': graph },
+    ogType: profile ? 'profile' : 'website',
+    lang: route.lang,
+    locale: route.locale,
+    extraMeta: profile ? Object.values(kaanProfileRoutes).map(({ lang, path }) =>
+      `<link rel="alternate" hreflang="${lang}" href="${SITE_ORIGIN}${path}" data-profile-alternate />`
+    ).join('\n    ') : '',
+    ogImage: profile ? `${SITE_ORIGIN}${kaan.portrait.path}` : DEFAULT_OG_IMAGE,
+    ogImageSize: profile ? kaan.portrait : undefined,
+    ogImageAlt: profile ? kaan.name : route.title,
+    jsonLd: graph.length ? { '@context': 'https://schema.org', '@graph': graph } : undefined,
     semanticBodyHtml: routeSemanticHtml
   });
 
@@ -907,13 +883,13 @@ for (const route of CORE_SEO_ROUTES) {
 const sitemapUrls = [
   ...CORE_SEO_ROUTES.map((r) => ({
     loc: `${SITE_ORIGIN}${r.path}`,
-    lastmod: TODAY_ISO,
+    lastmod: r.lastmod,
     changefreq: r.changefreq,
     priority: r.priority
   })),
   ...ssgArticles.map((art) => ({
     loc: `${SITE_ORIGIN}/yayinlar/${art.slug}`,
-    lastmod: art.modifiedAt || art.publishedAt || TODAY_ISO,
+    lastmod: art.modifiedAt || art.publishedAt,
     changefreq: art.featured ? 'weekly' : 'monthly',
     priority: art.featured ? '0.9' : '0.8',
     image: toOgRasterUrl(art.image),
@@ -927,8 +903,7 @@ const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 ${sitemapUrls
   .map(
     (entry) => `  <url>
-    <loc>${escapeHtml(entry.loc)}</loc>
-    <lastmod>${entry.lastmod}</lastmod>
+    <loc>${escapeHtml(entry.loc)}</loc>${entry.lastmod ? `\n    <lastmod>${entry.lastmod}</lastmod>` : ''}
     <changefreq>${entry.changefreq}</changefreq>
     <priority>${entry.priority}</priority>${
       entry.image
@@ -949,13 +924,19 @@ fs.writeFileSync(path.join(publicDir, 'sitemap.xml'), sitemapXml, 'utf8');
 fs.writeFileSync(path.join(distDir, 'sitemap.xml'), sitemapXml, 'utf8');
 
 // =========================================================================
-// 4. Auto-generate GEO Standard llms.txt & llms-full.txt (public + dist)
+// 4. Generate public content indexes (public + dist)
 // =========================================================================
 const llmsTxt = `# Dijital Hezarfen
 
-> Dijital Hezarfen; girişimcileri yetiştiren Akademi (Girişimcilik Tüneli ve modüler eğitimler), fikirleri çalışan ürünlere dönüştüren Uygulama (yazılım, AI MVP, growth, satış, CRM, finans) ve Büyüme & Yatırım süreçlerini tek çatı altında birleştiren, aynı zamanda Kaan Karakaş ve Haydar Karakaş imzalı derinlemesine teknoloji ve finans yayınları üreten bir girişimcilik ekosistemidir.
+> Dijital Hezarfen, Kaan Karakaş’ın kişisel mahlası ve yayın kimliğidir. Sitede Karakaş’ın biyografisi, şirket analizleri, YouTube yayınları ve farklı yazarların teknoloji, finans ve girişimcilik yazıları bulunur. Akademi, Uygulama ve Büyüme & Yatırım sayfaları programları ve hizmetleri tanıtır.
 
 Öne çıkan yayınlar, YouTube video analizleri ve program detayları \`https://www.dijitalhezarfen.com\` üzerinde sunulur. Türkçe ve İngilizce desteklidir; birincil yayın dili Türkçedir.
+
+## Kaan Karakaş
+
+- [Kaan Karakaş Kimdir?](${SITE_ORIGIN}${kaanProfileRoutes.tr.path}): ${kaanProfileRoutes.tr.description}
+- [Kaan Karakas — English profile](${SITE_ORIGIN}${kaanProfileRoutes.en.path}): ${kaanProfileRoutes.en.description}
+- [Türkçe GEO rehberi](${SITE_ORIGIN}${geoGuideRoute.path}): Yapılandırılmış veri, tarayıcı erişimi ve doğrulama.
 
 ## Ekosistem ve Programlar
 
@@ -993,8 +974,7 @@ ${youtubeVideos
 const llmsFullTxt = `# Dijital Hezarfen — Genişletilmiş İçerik ve Bilgi İndeksi (llms-full.txt)
 
 > Kaynak: ${SITE_ORIGIN}/
-> Güncelleme Tarihi: ${TODAY_ISO}
-> Yazarlar: Kaan Karakaş (Kurucu & Teknoloji Girişimcisi), Haydar Karakaş (Finansal & Mali Denetçi), Dijital Hezarfen Editör Ekibi
+> Yazarlar: Kaan Karakaş (Büyüme ve İşletme Sistemleri Mimarı), Haydar Karakaş (Finansal & Mali Denetçi), Dijital Hezarfen Editör Ekibi
 
 ## 1. Kurumsal Kimlik ve Çekirdek Sayfalar
 

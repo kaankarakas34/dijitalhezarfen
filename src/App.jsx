@@ -6,6 +6,9 @@ import Home from './pages/Home';
 import { getArticleBySlug } from './data/articles';
 import { SITE_ORIGIN, DEFAULT_OG_IMAGE, getRouteSeoMeta } from './data/seoRoutes';
 import { authors, getAuthorBySlug, authorText } from './data/authors';
+import { kaan, getKaanProfileRoute, kaanProfileRoutes } from './data/kaanIdentity';
+import { geoGuideRoute } from './data/geoGuide';
+import './components/profile.css';
 
 // Lazy-loaded routes for lean initial JS bundle & fast homepage LCP
 const About = lazy(() => import('./pages/About'));
@@ -36,6 +39,8 @@ const Yayinlar = lazy(() => import('./pages/Yayinlar'));
 const YayinDetay = lazy(() => import('./pages/YayinDetay'));
 const Yazarlar = lazy(() => import('./pages/Yazarlar'));
 const YazarDetay = lazy(() => import('./pages/YazarDetay'));
+const KaanProfile = lazy(() => import('./pages/KaanProfile'));
+const GeoGuide = lazy(() => import('./pages/GeoGuide'));
 const Basvur = lazy(() => import('./pages/Basvur'));
 const Iletisim = lazy(() => import('./pages/Iletisim'));
 const Sss = lazy(() => import('./pages/Sss'));
@@ -58,20 +63,25 @@ function App() {
   };
   const [currentPath, setCurrentPath] = useState(getInitialPath);
   const [lang, setLang] = useState('tr');
+  const cleanPath = currentPath.replace(/\/+$/, '') || '/';
+  const profileRoute = getKaanProfileRoute(cleanPath === '/ben-kimim' ? kaanProfileRoutes.tr.path : cleanPath);
+  const pageLang = profileRoute?.lang || (cleanPath === geoGuideRoute.path ? 'tr' : lang);
 
   // Sync canonical, title, and description for non-article routes on SPA navigation
   useEffect(() => {
-    const clean = currentPath.replace(/\/+$/, '') || '/';
-    const isArticleRoute = clean.startsWith('/yayinlar/') || (clean !== '/' && Boolean(getArticleBySlug(clean.slice(1))));
+    document.documentElement.lang = profileRoute?.lang || 'tr';
+    document.head.querySelectorAll('[data-profile-alternate]').forEach((element) => element.remove());
+    const isArticleRoute = cleanPath.startsWith('/yayinlar/') || (cleanPath !== '/' && Boolean(getArticleBySlug(cleanPath.slice(1))));
     if (isArticleRoute) return;
 
-    const meta = getRouteSeoMeta(clean);
+    const meta = profileRoute || getRouteSeoMeta(cleanPath);
     document.title = meta.title;
     const descEl = document.head.querySelector('meta[name="description"]');
     if (descEl) descEl.setAttribute('content', meta.description);
 
-    const canonicalHref = `${SITE_ORIGIN}${clean === '/' ? '/' : clean}`;
+    const canonicalHref = `${SITE_ORIGIN}${profileRoute?.path || cleanPath}`;
     let canonicalEl = document.head.querySelector('link[rel="canonical"]');
+    if (canonicalEl?.href !== canonicalHref) document.head.querySelector('#page-json-ld')?.remove();
     if (!canonicalEl) {
       canonicalEl = document.createElement('link');
       canonicalEl.setAttribute('rel', 'canonical');
@@ -81,10 +91,15 @@ function App() {
 
     // Clear article metadata when returning to an author or other landing page.
     document.head.querySelector('#article-json-ld')?.remove();
+    document.head.querySelectorAll('meta[property^="article:"], meta[name="author"], meta[name="keywords"]').forEach((element) => element.remove());
+    const image = profileRoute ? `${SITE_ORIGIN}${kaan.portrait.path}` : DEFAULT_OG_IMAGE;
+    const imageAlt = profileRoute ? kaan.name : meta.title;
     const socialMeta = {
       'og:title': meta.title, 'og:description': meta.description,
-      'og:url': canonicalHref, 'og:type': 'website', 'og:image': DEFAULT_OG_IMAGE,
-      'twitter:title': meta.title, 'twitter:description': meta.description, 'twitter:image': DEFAULT_OG_IMAGE
+      'og:url': canonicalHref, 'og:type': profileRoute ? 'profile' : 'website', 'og:locale': profileRoute?.locale || 'tr_TR',
+      'og:image': image, 'og:image:alt': imageAlt, 'og:image:width': profileRoute ? kaan.portrait.width : 1600,
+      'og:image:height': profileRoute ? kaan.portrait.height : 900,
+      'twitter:title': meta.title, 'twitter:description': meta.description, 'twitter:image': image, 'twitter:image:alt': imageAlt
     };
     Object.entries(socialMeta).forEach(([key, content]) => {
       const attribute = key.startsWith('og:') ? 'property' : 'name';
@@ -97,16 +112,29 @@ function App() {
       element.setAttribute('content', content);
     });
 
-    const author = getAuthorBySlug(clean.slice('/yazarlar/'.length));
-    const schema = { '@context': 'https://schema.org', '@type': author ? 'ProfilePage' : clean === '/yazarlar' ? 'CollectionPage' : 'WebPage', url: canonicalHref, name: meta.title, description: meta.description };
+    if (profileRoute) {
+      document.head.querySelector('#page-json-ld')?.remove();
+      for (const route of Object.values(kaanProfileRoutes)) {
+        const alternate = document.createElement('link');
+        alternate.rel = 'alternate';
+        alternate.hreflang = route.lang;
+        alternate.href = `${SITE_ORIGIN}${route.path}`;
+        alternate.dataset.profileAlternate = '';
+        document.head.appendChild(alternate);
+      }
+      return;
+    }
+
+    const author = cleanPath.startsWith('/yazarlar/') ? getAuthorBySlug(cleanPath.slice('/yazarlar/'.length)) : undefined;
+    const schema = { '@context': 'https://schema.org', '@type': author ? 'ProfilePage' : cleanPath === '/yazarlar' ? 'CollectionPage' : 'WebPage', url: canonicalHref, name: meta.title, description: meta.description };
     if (author) schema.mainEntity = {
       '@type': 'Person', '@id': `${SITE_ORIGIN}/#person-${author.slug}`, name: author.name, url: canonicalHref,
       ...(author.image ? { image: `${SITE_ORIGIN}${author.image}` } : {}),
       ...(authorText(author.biography) ? { description: authorText(author.biography) } : {}),
       ...(author.linkedin ? { sameAs: [author.linkedin] } : {})
     };
-    if (clean === '/yazarlar') schema.mainEntity = { '@type': 'ItemList', itemListElement: authors.map((item, index) => ({ '@type': 'ListItem', position: index + 1, name: item.name, url: `${SITE_ORIGIN}${item.path}` })) };
-    if (clean === '/yazarlar' || clean.startsWith('/yazarlar/')) {
+    if (cleanPath === '/yazarlar') schema.mainEntity = { '@type': 'ItemList', itemListElement: authors.map((item, index) => ({ '@type': 'ListItem', position: index + 1, name: item.name, url: `${SITE_ORIGIN}${item.path}` })) };
+    if (cleanPath === '/yazarlar' || cleanPath.startsWith('/yazarlar/')) {
       const element = document.head.querySelector('#page-json-ld') || document.createElement('script');
       element.id = 'page-json-ld';
       element.type = 'application/ld+json';
@@ -114,7 +142,7 @@ function App() {
       if (!element.isConnected) document.head.appendChild(element);
       return () => element.remove();
     }
-  }, [currentPath]);
+  }, [cleanPath, profileRoute]);
 
   useEffect(() => {
     // 1. Check local storage
@@ -148,7 +176,7 @@ function App() {
     const handlePopState = () => {
       const next = window.location.pathname || '/';
       setCurrentPath(next);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (!window.location.hash) window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
     const handleHashChange = () => {
@@ -165,6 +193,7 @@ function App() {
 
       // In-page anchor like #kaynak-1 or #section-id
       const el = document.getElementById(raw);
+      if (el?.closest('.kaan-profile')) return;
       if (el) {
         el.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }
@@ -190,6 +219,7 @@ function App() {
   const handleLanguageChange = (newLang) => {
     setLang(newLang);
     localStorage.setItem('lang', newLang);
+    if (profileRoute && newLang !== profileRoute.lang) handleNavigate(kaanProfileRoutes[newLang].path);
   };
 
   const handleOpenApplyModal = (type = 'genel', stageId = '') => {
@@ -212,7 +242,8 @@ function App() {
   };
 
   const renderPage = () => {
-    const cleanPath = currentPath.replace(/\/+$/, '') || '/';
+    if (profileRoute) return <KaanProfile key={profileRoute.path} route={profileRoute} />;
+    if (cleanPath === geoGuideRoute.path) return <GeoGuide />;
     if (cleanPath.startsWith('/yazarlar/')) {
       return <YazarDetay slug={cleanPath.slice('/yazarlar/'.length)} lang={lang} onNavigate={handleNavigate} />;
     }
@@ -309,11 +340,11 @@ function App() {
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:px-4 focus:py-2 focus:rounded-md focus:bg-cyan-400 focus:text-[#080A0F] focus:font-semibold focus:text-xs"
       >
-        {lang === 'tr' ? 'İçeriğe geç' : 'Skip to content'}
+        {pageLang === 'tr' ? 'İçeriğe geç' : 'Skip to content'}
       </a>
 
       {/* Dynamic Navigation Header */}
-      <Navbar lang={lang} onLanguageChange={handleLanguageChange} onOpenApplyModal={handleOpenApplyModal} onNavigate={handleNavigate} />
+      <Navbar lang={pageLang} onLanguageChange={handleLanguageChange} onOpenApplyModal={handleOpenApplyModal} onNavigate={handleNavigate} />
 
       {/* Dynamic Routing Container */}
       <main id="main-content" className="flex-grow">
@@ -323,7 +354,7 @@ function App() {
       </main>
 
       {/* Footer & Final CTA */}
-      <Footer lang={lang} onOpenApplyModal={handleOpenApplyModal} onNavigate={handleNavigate} />
+      <Footer lang={pageLang} onOpenApplyModal={handleOpenApplyModal} onNavigate={handleNavigate} />
 
       {/* Interactive Application Modal Wizard */}
       <ApplicationModal

@@ -1,7 +1,16 @@
-// Add approved profile copy and LinkedIn URLs here when supplied.
+import { kaan, kaanProfileRoutes } from './kaanIdentity.js';
+
 // Localized text fields accept { tr: '...', en: '...' }.
 export const authors = [
-  { slug: 'kaan-karakas', name: 'Kaan Karakaş', initials: 'KK' },
+  {
+    slug: kaan.slug,
+    name: kaan.name,
+    initials: 'KK',
+    image: kaan.portrait.path,
+    role: kaan.role,
+    summary: { tr: kaanProfileRoutes.tr.description, en: kaanProfileRoutes.en.description },
+    linkedin: kaan.linkedin
+  },
   { slug: 'haydar-karakas', name: 'Haydar Karakaş', initials: 'HK' },
   { slug: 'deniz-toren', name: 'Deniz Tören', initials: 'DT' },
   {

@@ -4,6 +4,9 @@ export const youtubeVideos = [
   {
     id: 'o-5n3DZc2IM',
     publishedAt: '30 Ekim 2026',
+    uploadDate: '2026-10-30T04:15:48-07:00',
+    duration: 'PT11M42S',
+    relatedSlug: 'ben-bu-fikire-2-milyon-dolar-yatirim-alirim',
     title: {
       tr: 'Hızlı Yatırım Alacak 5 Yatırım Fikri — Y Combinator Request for Startups',
       en: '5 Startup Ideas Ready for Fast Funding — Y Combinator Request for Startups'
@@ -21,6 +24,8 @@ export const youtubeVideos = [
   {
     id: '1CwbcdcBDe4',
     publishedAt: '27 Ekim 2026',
+    uploadDate: '2026-10-27T13:46:56-07:00',
+    duration: 'PT44M8S',
     title: {
       tr: 'Toys ‘R’ Us Neden Battı? Çocukluğumuzun Cenneti Nasıl Çöktü?',
       en: 'Why Did Toys ‘R’ Us Collapse? Anatomy of a Retail Breakdown'
@@ -38,6 +43,9 @@ export const youtubeVideos = [
   {
     id: 'lDa1QuSBnqs',
     publishedAt: '20 Ekim 2026',
+    uploadDate: '2026-10-20T04:00:29-07:00',
+    duration: 'PT48M1S',
+    relatedSlug: 'tim-cook-apple-miras',
     title: {
       tr: '1 Milyar Dolar Zarar Eden Apple Nasıl Zirveye Çıktı? | Steve Jobs’un Stratejisi - Bölüm 1',
       en: 'How Apple Came Back from a $1B Loss | Steve Jobs’s Strategy — Part 1'
@@ -55,6 +63,8 @@ export const youtubeVideos = [
   {
     id: 'HRnM46raoCw',
     publishedAt: '13 Ekim 2026',
+    uploadDate: '2026-10-13T03:26:04-07:00',
+    duration: 'PT35M41S',
     title: {
       tr: 'Tupperware Neden Battı? Milyar Dolarlık İmparatorluğun Çöküşü',
       en: 'Why Did Tupperware Collapse? Fall of a Billion-Dollar Empire'
@@ -72,6 +82,8 @@ export const youtubeVideos = [
   {
     id: 'X8BuD6qlmbA',
     publishedAt: '7 Ekim 2026',
+    uploadDate: '2026-10-07T04:05:14-07:00',
+    duration: 'PT20M11S',
     title: {
       tr: 'Her Kurulan İş Startup Değildir! Startup Nedir?',
       en: 'Not Every New Business Is a Startup! What Defines a Startup?'
@@ -88,7 +100,9 @@ export const youtubeVideos = [
   },
   {
     id: 'Xd_UwHJORg4',
-    publishedAt: 'Yayın Dosyası',
+    publishedAt: '4 Ekim 2026',
+    uploadDate: '2026-10-04T08:47:04-07:00',
+    duration: 'PT24M19S',
     title: {
       tr: 'Bir Sonraki Eşiniz Bir Humanoid Olabilir mi? | Yapay Zekâ, Robotlar ve Aşkın Geleceği',
       en: 'Could Your Next Partner Be a Humanoid? | AI, Robotics, and the Future of Relationships'
@@ -104,4 +118,14 @@ export const youtubeVideos = [
     },
     relatedSlug: 'bir-sonraki-esiniz-humanoid-olabilir'
   }
+];
+
+// Selected public shorts from the channel's feed.
+export const growthShorts = [
+  { id: 'hSI7HMUjkBw', date: '2026-12-08', title: 'Yazılım Çöplüğü mü Oluşuyor? Aynı Uygulamayı 100 Kez Yapmak' },
+  { id: 'URxyNPo3fio', date: '2026-12-07', title: 'Bir İndirim Reklam Gibi Konuşturabilir mi? Gel-Gel Ürünü' },
+  { id: 'EjLa51IXLNQ', date: '2026-12-06', title: 'Yatırımcılar Neden Bazı İyi Fikirlere Yatırım Yapmaz?' },
+  { id: 'Kkdp0wYeS7Q', date: '2026-12-02', title: 'Dosya Paylaşımı Büyüme Mekanizması Olur mu? Figma Örneği' },
+  { id: 'p9iffvtwo2Q', date: '2026-11-30', title: 'HubSpot Neden Ücretsiz CRM Sunuyor? Ücretsiz Ürün Stratejisi' },
+  { id: 'IW9onuQvdsc', date: '2026-11-27', title: 'Form Dolduruldu, Sonra Ne Olacak? Başvuru Takibi ve Otomasyon' }
 ];

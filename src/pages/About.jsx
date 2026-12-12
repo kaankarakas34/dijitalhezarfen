@@ -1,14 +1,15 @@
 import React from 'react';
 import PageHero from '../components/UI/PageHero';
 import { Shield, Target, Users, Zap, CheckCircle2 } from 'lucide-react';
+import { kaanProfileRoutes } from '../data/kaanIdentity';
 
 export default function About({ onOpenApplyModal, onNavigate, lang }) {
   const isTr = lang === 'tr';
 
   const t = {
     badge: isTr ? 'Dijital Hezarfen Nedir?' : 'What is Dijital Hezarfen?',
-    title: isTr ? 'Bilgiyi girişime, girişimi büyümeye dönüştürüyoruz.' : 'We transform knowledge into venture, and venture into growth.',
-    desc: isTr ? 'Dijital Hezarfen; eğitim, teknoloji, uygulama ve büyüme disiplinlerini tek bir girişimcilik ekosisteminde birleştirir.' : 'Dijital Hezarfen unites training, technology, execution, and growth disciplines in a single entrepreneurship ecosystem.',
+    title: isTr ? 'Dijital Hezarfen nedir?' : 'What is Dijital Hezarfen?',
+    desc: isTr ? 'Dijital Hezarfen, Kaan Karakaş’ın kişisel mahlası ve girişimcilik, teknoloji ve işletme üzerine yayınlarının adıdır.' : 'Dijital Hezarfen is Kaan Karakaş’s personal alias and the name under which he publishes on entrepreneurship, technology and business.',
     btnPrimary: isTr ? 'Girişimin İçin Başvur' : 'Apply for Your Venture',
     btnSecondary: isTr ? 'Programları İncele' : 'Explore Programs',
     whyTitle: isTr ? 'Neden Dijital Hezarfen?' : 'Why Dijital Hezarfen?',
@@ -70,7 +71,6 @@ export default function About({ onOpenApplyModal, onNavigate, lang }) {
     <div className="animate-fade-in bg-[#000000] text-gray-100 min-h-screen">
       {/* Hero */}
       <PageHero
-        badge={t.badge}
         title={t.title}
         description={t.desc}
         primaryCtaText={t.btnPrimary}
@@ -83,6 +83,9 @@ export default function About({ onOpenApplyModal, onNavigate, lang }) {
       <section className="py-20 border-t border-white/5 bg-[#080B12]">
         <div className="max-w-4xl mx-auto px-4 text-center space-y-6">
           <h2 className="text-3xl font-extrabold text-white font-sans">{t.whyTitle}</h2>
+          <p><a className="text-cyber-cyan underline underline-offset-4" href={kaanProfileRoutes[isTr ? 'tr' : 'en'].path}>
+            {isTr ? 'Kaan Karakaş’ın biyografisi ve yayınları' : 'Kaan Karakaş’s biography and publications'}
+          </a></p>
           <p className="text-gray-400 text-sm sm:text-base leading-relaxed max-w-3xl mx-auto font-light">
             {t.whyDesc1}
           </p>
